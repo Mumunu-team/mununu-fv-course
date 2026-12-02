@@ -1,0 +1,69 @@
+verify-auto: 4 properties verified, 0 unsupported assertion(s)
+  model: 3 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_chk.reg_slice_chk_sva_0: HOLDS
+        label: a_valid_held
+        source: reg_slice_chk_solution.sv:12
+        formula: nu X. (((!((valid_o && (!(ready_i)))) || [] valid_o)) && [] X)
+        involves: reg_slice.sv:5-7, 9-10, 14, 16, 18, 21
+  [assert] i_chk.reg_slice_chk_sva_1: VIOLATED (1 cell(s))
+        label: a_data_stable
+        source: reg_slice_chk_solution.sv:16
+        formula: nu X. (((!((valid_o && (!(ready_i)))) || [] (data_o == data_o__past))) && [] X)
+        involves: reg_slice.sv:5-11, 14, 16, 18-19, 21-22
+        counterexample (reset -> violation):
+          [0] data_o=0, valid_o=0
+              in: data_i=254, ready_i=0, valid_i=1
+          [1] data_o=254, valid_o=1
+              in: data_i=255, ready_i=0, valid_i=1
+          [2] data_o=255, valid_o=1
+              in: data_i=255, ready_i=1, valid_i=1
+          (3 monitor cell(s) per step not shown: the property monitor's latches and $past shadows; --json lists them under steps[].monitor)
+        cells:
+          data_o ← reg_slice.sv:11 (register, assigned at reg_slice.sv:16)
+          valid_o ← reg_slice.sv:9 (register, assigned at reg_slice.sv:16)
+          data_i ← reg_slice.sv:8 (input)
+          ready_i ← reg_slice.sv:10 (input)
+          valid_i ← reg_slice.sv:6 (input)
+        slice:
+          [0] reg_slice.sv:14  assign ready_o = !valid_o || ready_i;
+          [0] reg_slice.sv:16  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [0] reg_slice.sv:21  if (ready_o) valid_o <= valid_i;
+          [0] reg_slice.sv:22  if (valid_i) data_o <= data_i;
+          [1] reg_slice.sv:14  assign ready_o = !valid_o || ready_i;
+          [1] reg_slice.sv:16  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [1] reg_slice.sv:21  if (ready_o) valid_o <= valid_i;
+          [1] reg_slice.sv:22  if (valid_i) data_o <= data_i;
+          [2] reg_slice.sv:16  always_ff @(posedge clk_i or negedge rst_ni) begin
+  [cover] i_chk.reg_slice_chk_sva_2: HOLDS
+        label: c_transfer
+        source: reg_slice_chk_solution.sv:20
+        formula: mu X. (((valid_o && ready_i)) || <> X)
+        involves: reg_slice.sv:5-7, 9-10, 14, 16, 18, 21
+  [cover] i_chk.reg_slice_chk_sva_3: HOLDS
+        label: c_waiting
+        source: reg_slice_chk_solution.sv:21
+        formula: mu X. (((valid_o && (!(ready_i)))) || <> X)
+        involves: reg_slice.sv:5-7, 9-10, 14, 16, 18, 21
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 4 assertion(s): 3 definite (HOLDS), 1 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
+        Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ℹ [portfolio] portfolio-sequential: 4/4 properties decided
+        portfolio-sequential: 1 engine(s) ran (exact-symbolic); 4/4 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, decided-by:exact-symbolic=4
+  ℹ [plan-cost] `i_chk.reg_slice_chk_sva_0` (Safety, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.reg_slice_chk_sva_1` (Safety, cone 27b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 27b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.reg_slice_chk_sva_2` (Reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.reg_slice_chk_sva_3` (Reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 4/4 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.

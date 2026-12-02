@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs mununu from the course container on the files under the current folder.
+# Use relative paths: the current folder is mounted as the working folder.
+#
+#   COURSE_IMAGE        the container image (default: the course image)
+#   MUNUNU_BIN          the mununu binary inside the image (default: mununu)
+#   COURSE_DOCKER_ARGS  extra arguments for `docker run`
+IMAGE="${COURSE_IMAGE:-ghcr.io/mumunu-team/mununu-fv-course:latest}"
+# shellcheck disable=SC2086
+exec docker run --rm -v "$PWD":/work -w /work $COURSE_DOCKER_ARGS \
+  --entrypoint "${MUNUNU_BIN:-mununu}" "$IMAGE" "$@"
