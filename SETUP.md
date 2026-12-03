@@ -57,7 +57,7 @@ The image is built for x86-64. On an Apple-silicon Mac, Docker runs it under emu
 
 ## The wrapper script
 
-Each lab folder has a small script, `./mununu`, that runs mununu from the course image on the files in that folder. If the image has not been built, it says so and prints the build command.
+Each lab folder has a small script, `./mununu`, that runs mununu from the course image on the files in that folder, and `./verilator`, which does the same for Verilator. If the image has not been built, it says so and prints the build command.
 
 It reads three optional environment variables:
 
