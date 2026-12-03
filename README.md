@@ -2,7 +2,7 @@
 
 A hands-on course in formal verification of digital hardware. It uses [mununu](https://github.com/Mumunu-team) as its main tool and, where mununu does not do the job, a named open-source tool (Verilator, SymbiYosys and others), with each result labelled as that tool's.
 
-> **Status: in preparation.** Two of 27 classes are published. The course image is not published yet, so the labs cannot be run from this repository alone. See [SETUP.md](SETUP.md).
+> **Status: in preparation.** Two of 27 classes are published. The labs run in a container image that you build once from this repository; it fixes mununu at version 0.5.11. See [SETUP.md](SETUP.md).
 
 ## Who it is for
 
@@ -52,9 +52,11 @@ Design and verification engineers who know RTL and simulation and want to use fo
 ## Repository layout
 
 ```
-slides/   classNN.en.pdf, classNN.es.pdf
-labs/     classNN/   design files, checkers, expected outputs, a README
-SETUP.md  how to get the tools
+slides/     classNN.en.pdf, classNN.es.pdf
+labs/       classNN/   design files, checkers, expected outputs, a README
+Dockerfile  the course image: mununu 0.5.11 and the open-source tools, all at fixed versions
+SETUP.md    how to build the image and test it
+check.sh    reruns every lab run in the image and compares with the expected outputs
 ```
 
 ## Licence

@@ -1,0 +1,6 @@
+# recorded file | expected exit code | tool | arguments
+lab_a_planted_valid.txt          | 2 | mununu | sv verify-auto planted_valid/reg_slice.sv --source checker/reg_slice_chk.sv --top reg_slice --quiet
+lab_b_fixed.txt                  | 0 | mununu | sv verify-auto fixed/reg_slice.sv --source checker/reg_slice_chk.sv --top reg_slice --quiet
+lab_b_solution_planted_valid.txt | 2 | mununu | sv verify-auto planted_valid/reg_slice.sv --source solution/reg_slice_chk_solution.sv --top reg_slice --quiet
+lab_b_solution_planted_data.txt  | 2 | mununu | sv verify-auto planted_data/reg_slice.sv --source solution/reg_slice_chk_solution.sv --top reg_slice --quiet
+lab_b_solution_fixed.txt         | 0 | mununu | sv verify-auto fixed/reg_slice.sv --source solution/reg_slice_chk_solution.sv --top reg_slice --quiet
