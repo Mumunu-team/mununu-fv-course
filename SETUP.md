@@ -71,7 +71,16 @@ On Linux, files the tool writes into the lab folder (a replay testbench, for exa
 
 ## Waveforms
 
-A replay writes a `replay.vcd` file into the folder you name with `--emit-testbench`. Open it with a waveform viewer on your own machine, for example GTKWave or Surfer. The container has no display, so the viewer inside the image is not used.
+A replay (`--emit-testbench <folder> --replay`) writes two files into `<folder>/<property name>/`: `replay.vcd`, the simulation, and `replay.gtkw`, a GTKWave view that selects the clock, the inputs and the registers of the trace. Open them on your own machine, from that folder:
+
+```sh
+cd out/tb/a_valid_held
+gtkwave replay.vcd replay.gtkw
+```
+
+Open them from that folder, because the view file names `replay.vcd` without a path.
+
+The container has no display, so the viewer runs on your machine and not in the image. GTKWave is free: on Debian or Ubuntu, `sudo apt install gtkwave`; for macOS and Windows see <https://gtkwave.github.io/gtkwave/>. Any other viewer that reads VCD files works too; it will not read the `.gtkw` view, so add the signals by hand.
 
 ## The mununu licence
 

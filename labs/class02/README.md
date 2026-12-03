@@ -31,13 +31,20 @@ See [SETUP.md](../../SETUP.md) for the tools. All commands are run from this fol
    echo $?
    ```
    Expected: `a_valid_held` is `VIOLATED` with a three-step trace, both covers are `HOLDS` (reached), and the exit code is 2. Compare with `expected/lab_a_planted_valid.txt`.
-4. Replay the trace in simulation and open the waveform `out/tb/a_valid_held/replay.vcd` with a viewer on your machine:
+4. Replay the trace in simulation:
    ```sh
    ./mununu sv verify-auto planted_valid/reg_slice.sv \
        --source checker/reg_slice_chk.sv --top reg_slice --quiet \
        --emit-testbench out/tb --replay
    ```
-5. Write down the time from opening the terminal to your first verdict.
+5. Open the waveform in GTKWave, on your own machine:
+   ```sh
+   cd out/tb/a_valid_held
+   gtkwave replay.vcd replay.gtkw
+   cd ../../..
+   ```
+   `replay.vcd` is the simulation; `replay.gtkw` is a view mununu wrote beside it that already selects the clock, the inputs and the registers of the trace. Find the cycle where `valid_o` falls while `ready_i` is low. See [SETUP.md](../../SETUP.md) if you do not have GTKWave.
+6. Write down the time from opening the terminal to your first verdict.
 
 ## Lab B (about 35 minutes)
 
