@@ -16,10 +16,12 @@ Two designs written for the course:
 | `counter/cnt_start.sv` | A **second design**: the counter with its reset value moved to three steps before the top bit is set (W=20, GAP=3). Used to get a short trace. |
 | `counter/cnt_start_chk.sv` | `a_never_top` alone, for `cnt_start.sv`. |
 | `counter/cnt_step_chk.sv` | The step lemmas `a_step` and `a_hold`: how the counter moves from any value. |
+| `counter/cnt_bmc.sv` | A wrapper for the bounded search: it drives the reset and states `a_never_top` as an immediate assertion. |
+| `counter/lift_cnt.ys`, `counter/lift_cnt_start.ys` | Yosys scripts that turn the wrapper, with the original counter or with the second design, at W=200, into a BTOR2 model. |
 | `statements.md` | Lab D: three status sentences to review. |
 | `solution/answers.md` | Answers to every part. Open it after you have written yours. |
 | `expected/` | The recorded output of every run. |
-| `mununu`, `verilator` | The two scripts that run the tools from the course image. |
+| `mununu`, `verilator`, `yosys` | The three scripts that run the tools from the course image. |
 
 See [SETUP.md](../../SETUP.md) for the tools. All commands are run from this folder.
 
@@ -37,7 +39,7 @@ Do not shorten the output. Find and write down:
 3. the design lines the property depends on (`involves`);
 4. which engine decided, and which note says so.
 
-## B. One property, three widths, and a short trace (20 minutes)
+## B. One property, three widths, a short trace, and one engine at a time (25 minutes)
 
 The property is `a_never_top`, "the top bit is never set". It is false at every width: after 2^(W-1) enabled cycles the top bit is set.
 
@@ -84,9 +86,48 @@ Then answer:
 - What proves that the original counter reaches 524,288: the short trace, or something else? Which part did a tool check, and which part did you do yourself?
 - Why is "it fails at W=8" a weaker statement about W=20 than the one you have just built?
 
-At W=200 this does not give a trace in mununu 0.5.11: the near-start design still returns unknown there (measured: `--param W=200 --param GAP=3`, about a minute). The step lemmas hold at W=200, so what you have at that width is an argument made by hand from two tool-checked lemmas, and the tool's own verdict stays unknown. Say exactly that. Class 14 returns to it.
+The step lemmas hold at W=200 too, so the argument by hand stands at that width. What the tools say there is the next part.
 
 The values W=20 and GAP=3 are the defaults written in `cnt_start.sv`. Leave them there: in mununu 0.5.11 the replay did not build when they were given with `--param` instead.
+
+### W=200, one engine at a time
+
+The default command runs several engines. Here you pick one.
+
+6. The exact engine alone, on the original counter (a few seconds):
+   ```sh
+   ./mununu sv verify-auto counter/cnt.sv --source counter/cnt_top_chk.sv \
+       --top cnt --quiet --param W=200 --engine exact-symbolic
+   echo $?
+   ```
+Steps 7 and 8 are **optional**. They use two prepared scripts and a prepared wrapper; run them as they are and do not edit them. If you skip them, read the recorded outputs `expected/counter_bmc_w200.txt` and `expected/counter_start_bmc_w200.txt`.
+
+7. A bounded search (BMC) of 20 steps, on the original counter. The first line makes the model `cnt_w200.btor2`; the second searches it:
+   ```sh
+   ./yosys -q -s counter/lift_cnt.ys
+   ./mununu btor2 verify cnt_w200.btor2 --quiet --bmc-only --bmc-k 20
+   echo $?
+   ```
+8. The same bounded search on the second design, the one that starts three steps before the target:
+   ```sh
+   ./yosys -q -s counter/lift_cnt_start.ys
+   ./mununu btor2 verify cnt_start_w200.btor2 --quiet --bmc-only --bmc-k 20
+   echo $?
+   ```
+
+`btor2 verify` reads a lower-level model than `sv verify-auto`, and it reads immediate assertions. That is why there is a wrapper, `counter/cnt_bmc.sv`: open it and check that its assertion says the same as `a_never_top`. Steps 7 and 8 are therefore on **another model** than the rest of this lab: the property is restated by hand, the model is made by Yosys and not by mununu's own lift, and the wrapper drives the reset for one cycle where `sv verify-auto` holds it inactive. The intent is the same; nobody checked that the two statements are equivalent. How the model is made is class 10; today you only run it.
+
+The depth 5 of step 8 is one reset cycle followed by the four states of the short trace (three enabled steps).
+
+**Do not use `mununu sv verify-bad` in 0.5.11.** It looks like the one-command form of steps 7 and 8, but in this version it answers `holds` when it found no assertion to check, including on a false one. This is known to the tool's maintainers and was fixed after 0.5.11.
+
+Then answer:
+
+- Steps 6, 7 and the recorded default run (`expected/counter_top_w200.txt`) all fail to decide `a_never_top` on the original counter. Give the reason of each in three words or fewer. What would you try next in each case?
+- Step 7 says `unknown` after looking at 20 steps. Would `--bmc-k 1000` change the answer? What bound would?
+- Step 8 says `violated`. Of which design? What do you need, besides step 8, to say that the original counter fails at W=200?
+
+On the same second design at W=200, the default command (`sv verify-auto counter/cnt_start.sv --source counter/cnt_start_chk.sv --top cnt --quiet --param W=200`) stayed unknown after about a minute in mununu 0.5.11. A bounded search on a hand-made model found the failure; the default run did not. That is a gap in this version of the tool, reported to its maintainers, and a workaround, not a method to rely on.
 
 ## C. Who decided (5 minutes)
 
@@ -114,4 +155,4 @@ Which engine decided `a_data_stable`? Which decided the other three? Now run the
     --source slice/skipped/reg_slice_chk.sv --top reg_slice --quiet; echo $?     # 0
 ```
 
-The recorded outputs in `expected/` were produced on 4 December 2026 with mununu 0.5.11. `./check.sh` at the top of the repository reruns the runs of this lab except `a_never_top` on `cnt.sv` at W=20 and W=200, which are slow and, for W=200, depend on the machine.
+The recorded outputs in `expected/` were produced on 4 December 2026 with mununu 0.5.11. `./check.sh` at the top of the repository reruns the runs of this lab except the default runs of `a_never_top` on `cnt.sv` at W=20 and W=200, which are slow and, for W=200, depend on the machine.

@@ -1,0 +1,10 @@
+{
+  "bmc_depth": null,
+  "contradiction": false,
+  "engines": "bmc-only(k=20)",
+  "fault": null,
+  "file": "cnt_w200.btor2",
+  "outcome": "unknown",
+  "reachable_by": [],
+  "unreachable_by": []
+}

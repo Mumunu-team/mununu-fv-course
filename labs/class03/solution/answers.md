@@ -31,9 +31,22 @@ A sentence for this result:
 
 > `a_never_top` is violated on `cnt` at W=20 (exact engine, mununu 0.5.11, no trace printed: the shortest is 524,288 cycles). On a copy that resets to 524,285 the tool gives a 4-step trace, replayed in Verilator. That the original reaches 524,285 follows from `a_step` and `a_hold`, proven on the original, its reset to zero, and an induction done by hand.
 
-At W=200 the sentence is different, because no tool verdict stands behind it:
+### W=200, one engine at a time
 
-> `a_never_top` on `cnt` at W=200 is unknown in mununu 0.5.11. `a_step` and `a_hold` hold at W=200 (abstracting engines). By hand, from those two lemmas and the reset to zero, the top bit is set after 2^199 enabled cycles. No trace.
+| Step | Method | Design | Answer | Exit code |
+|---|---|---|---|---|
+| recorded | default, several engines | original | UNKNOWN, `budget-expired` | 0 |
+| 6 | exact engine alone | original | `skipped`: 201 bits, over the 192-bit cap | 0 |
+| 7 | bounded search, 20 steps | original | `"outcome": "unknown"`: no failure within 20 steps | 0 |
+| 8 | bounded search, 20 steps | second design | `"outcome": "violated"`, `"bmc_depth": 5`, by `native-bmc` | 2 |
+
+- **Three reasons:** out of time (try another method; more time does not help when the failure is 2^199 steps away); too many bits (try an engine without that limit, or a smaller model); looked 20 steps (a larger bound, if the failure could be near; here it is not).
+- **`--bmc-k 1000`:** no. Only a bound of 2^199 would, and no search gets there. A bounded unknown does give you one claim, "no failure within the bound from reset", and nothing about the next step.
+- **Step 8:** of the second design, the one that resets three steps before the target. For the original you still need what part B built: the step lemmas, which hold on the original at W=200, the reset to zero, and the induction by hand. Step 8 then shows the last steps with a tool, on a model made by hand (the wrapper and the Yosys lift), which is part of what you report.
+
+A sentence for W=200:
+
+> `a_never_top` on `cnt` at W=200 is not decided by mununu 0.5.11 with its default run (unknown, budget), with the exact engine alone (skipped, 201 bits over a 192-bit cap), or with a bounded search of 20 steps (unknown). `a_step` and `a_hold` hold at W=200; by hand, from them and the reset to zero, the top bit is set after 2^199 enabled cycles. On a copy that resets three steps before, lifted by hand with Yosys through a wrapper, mununu's bounded search reports violated at depth 5.
 
 ## C
 

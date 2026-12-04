@@ -1,0 +1,31 @@
+verify-auto: 2 properties verified, 0 unsupported assertion(s)
+  model: 1 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_chk.cnt_top_chk_sva_0: skipped — exact symbolic MC: symbolic bit-blaster: design has 201 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`
+        label: a_never_top
+        source: cnt_top_chk.sv:2
+        formula: nu X. (((!(q_o__bits199_199))) && [] X)
+        involves: cnt.sv:1-4
+  [cover] i_chk.cnt_top_chk_sva_1: skipped — exact symbolic MC: symbolic bit-blaster: design has 201 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`
+        label: c_counts
+        source: cnt_top_chk.sv:3
+        formula: mu X. (((q_o == 3)) || <> X)
+        involves: cnt.sv:1-4
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 2 assertion(s): 0 definite (HOLDS), 0 violated, 0 unknown (⊥), 2 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ⚠ scope [parameter-override] 1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.
+        A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.
+        · W=200
+  ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
+        Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ⚠ scope [skip-over-cap-reason] `i_chk.cnt_top_chk_sva_0`: Skipped — the exact cone is 201 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (200 residual register bits > 192).
+        The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~200 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.
+        · en_i(1 bits)
+  ⚠ scope [skip-over-cap-reason] `i_chk.cnt_top_chk_sva_1`: Skipped — the exact cone is 201 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (200 residual register bits > 192).
+        The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~200 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.
+        · en_i(1 bits)

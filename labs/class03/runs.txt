@@ -12,3 +12,8 @@ counter_200_w8.txt        | 2 | mununu | sv verify-auto counter/cnt.sv --source 
 counter_start.txt         | 2 | mununu | sv verify-auto counter/cnt_start.sv --source counter/cnt_start_chk.sv --top cnt --quiet --emit-testbench out/tb --replay
 counter_step_w20.txt      | 0 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_step_chk.sv --top cnt --quiet --param W=20
 counter_step_w200.txt     | 0 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_step_chk.sv --top cnt --quiet --param W=200
+counter_top_w200_exact.txt | 0 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_top_chk.sv --top cnt --quiet --param W=200 --engine exact-symbolic
+lift_cnt.txt              | 0 | yosys  | -q -s counter/lift_cnt.ys
+counter_bmc_w200.txt      | 0 | mununu | btor2 verify cnt_w200.btor2 --quiet --bmc-only --bmc-k 20
+lift_cnt_start.txt        | 0 | yosys  | -q -s counter/lift_cnt_start.ys
+counter_start_bmc_w200.txt | 2 | mununu | btor2 verify cnt_start_w200.btor2 --quiet --bmc-only --bmc-k 20

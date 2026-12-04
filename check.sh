@@ -6,7 +6,7 @@
 #   recorded file | expected exit code | tool | arguments
 # The recorded file is looked up in the folder's expected/ (or out/). The comparison is on the
 # lines that carry a result: the count of properties, each property's verdict and label, the
-# replay line, and SymbiYosys's DONE line. Times and notes are not compared.
+# replay line, SymbiYosys's DONE line, and the outcome lines of `btor2 verify`. Times and notes are not compared.
 # The runs are made on a temporary copy of the folder, so nothing is written into it.
 set -uo pipefail
 IMAGE="${COURSE_IMAGE:-mununu-fv-course:0.5.11}"
@@ -15,7 +15,7 @@ docker image inspect "$IMAGE" >/dev/null 2>&1 || {
   echo "image $IMAGE not found. Build it first: docker build -t mununu-fv-course:0.5.11 $ROOT" >&2; exit 1; }
 
 sig() {  # the result-carrying lines of an output
-  grep -E '^verify-auto:|^ +\[(assert|cover|assume|unsupported)\]|^ +label:|replay: |DONE \(' "$1" \
+  grep -E '^verify-auto:|^ +\[(assert|cover|assume|unsupported)\]|^ +label:|replay: |DONE \(|^ +"(outcome|engines|bmc_depth)":' "$1" \
     | sed -E -e 's/^SBY +[0-9:]+ +//' -e 's#^\[[^]/]*/#[#' -e 's/(replay: [a-z]+ — [^;(]*).*/\1/' -e 's/ +$//'
 }
 

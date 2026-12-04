@@ -1,0 +1,9 @@
+# Lift the ORIGINAL counter, at W=200, to a BTOR2 model: cnt_w200.btor2
+read_verilog -formal -sv counter/cnt.sv
+read_verilog -formal -sv counter/cnt_bmc.sv
+chparam -set W 200 cnt_bmc
+prep -top cnt_bmc
+async2sync
+flatten
+dffunmap
+write_btor cnt_w200.btor2

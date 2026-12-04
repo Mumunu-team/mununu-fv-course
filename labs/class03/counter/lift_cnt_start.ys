@@ -1,0 +1,9 @@
+# Lift the SECOND design (reset three steps before the target), at W=200: cnt_start_w200.btor2
+read_verilog -formal -sv counter/cnt_start.sv
+read_verilog -formal -sv counter/cnt_bmc.sv
+chparam -set W 200 cnt_bmc
+prep -top cnt_bmc
+async2sync
+flatten
+dffunmap
+write_btor cnt_start_w200.btor2
