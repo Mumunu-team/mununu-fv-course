@@ -13,6 +13,9 @@ Two designs written for the course:
 | `counter/cnt.sv` | The counter. |
 | `counter/cnt_top_chk.sv` | `a_never_top`: the top bit is never set. |
 | `counter/cnt_200_chk.sv` | `a_never_200`: the counter never equals 200. |
+| `counter/cnt_start.sv` | A **second design**: the counter with its reset value moved to three steps before the top bit is set (W=20, GAP=3). Used to get a short trace. |
+| `counter/cnt_start_chk.sv` | `a_never_top` alone, for `cnt_start.sv`. |
+| `counter/cnt_step_chk.sv` | The step lemmas `a_step` and `a_hold`: how the counter moves from any value. |
 | `statements.md` | Lab D: three status sentences to review. |
 | `solution/answers.md` | Answers to every part. Open it after you have written yours. |
 | `expected/` | The recorded output of every run. |
@@ -34,7 +37,7 @@ Do not shorten the output. Find and write down:
 3. the design lines the property depends on (`involves`);
 4. which engine decided, and which note says so.
 
-## B. One property, three widths (15 minutes)
+## B. One property, three widths, and a short trace (20 minutes)
 
 The property is `a_never_top`, "the top bit is never set". It is false at every width: after 2^(W-1) enabled cycles the top bit is set.
 
@@ -56,6 +59,34 @@ For each width record the verdict, the length of the trace and the exit code. Th
 - At W=20, where does the report say why there is no trace?
 - At W=200, which two notes explain the unknown, and what does each suggest?
 - In one sentence: what changed between the three runs, and what did not?
+
+### A trace you can replay
+
+At W=20 the shortest counterexample is 2^19 = 524,288 cycles long, so there is no short trace of `cnt.sv` to print. (The "60" in the note is how far the tool's last search for a path went, not a fact about the design.)
+
+4. Run the second design, which starts three steps before the target, and replay its trace in the simulator:
+   ```sh
+   ./mununu sv verify-auto counter/cnt_start.sv --source counter/cnt_start_chk.sv \
+       --top cnt --quiet --emit-testbench out/tb --replay
+   ```
+   To see the waveform: `cd out/tb/a_never_top; gtkwave replay.vcd replay.gtkw` (on your machine, see SETUP.md).
+5. Check the step lemmas on the **original** counter, at both widths (one to two seconds each):
+   ```sh
+   ./mununu sv verify-auto counter/cnt.sv --source counter/cnt_step_chk.sv \
+       --top cnt --quiet --param W=20
+   ./mununu sv verify-auto counter/cnt.sv --source counter/cnt_step_chk.sv \
+       --top cnt --quiet --param W=200
+   ```
+
+Then answer:
+
+- The 4-step trace is a trace of which design?
+- What proves that the original counter reaches 524,288: the short trace, or something else? Which part did a tool check, and which part did you do yourself?
+- Why is "it fails at W=8" a weaker statement about W=20 than the one you have just built?
+
+At W=200 this does not give a trace in mununu 0.5.11: the near-start design still returns unknown there (measured: `--param W=200 --param GAP=3`, about a minute). The step lemmas hold at W=200, so what you have at that width is an argument made by hand from two tool-checked lemmas, and the tool's own verdict stays unknown. Say exactly that. Class 14 returns to it.
+
+The values W=20 and GAP=3 are the defaults written in `cnt_start.sv`. Leave them there: in mununu 0.5.11 the replay did not build when they were given with `--param` instead.
 
 ## C. Who decided (5 minutes)
 
@@ -83,4 +114,4 @@ Which engine decided `a_data_stable`? Which decided the other three? Now run the
     --source slice/skipped/reg_slice_chk.sv --top reg_slice --quiet; echo $?     # 0
 ```
 
-The recorded outputs in `expected/` were produced on 4 December 2026 with mununu 0.5.11. `./check.sh` at the top of the repository reruns the runs of this lab except W=20 and W=200, which are slow and, for W=200, depend on the machine.
+The recorded outputs in `expected/` were produced on 4 December 2026 with mununu 0.5.11. `./check.sh` at the top of the repository reruns the runs of this lab except `a_never_top` on `cnt.sv` at W=20 and W=200, which are slow and, for W=200, depend on the machine.

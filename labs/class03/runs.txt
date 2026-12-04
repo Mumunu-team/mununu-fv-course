@@ -9,3 +9,6 @@ slice_all_skipped.txt     | 0 | mununu | sv verify-auto slice/fixed/reg_slice.sv
 counter_top_w8.txt        | 2 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_top_chk.sv --top cnt --quiet --param W=8
 counter_200_w7.txt        | 0 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_200_chk.sv --top cnt --quiet --param W=7
 counter_200_w8.txt        | 2 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_200_chk.sv --top cnt --quiet --param W=8
+counter_start.txt         | 2 | mununu | sv verify-auto counter/cnt_start.sv --source counter/cnt_start_chk.sv --top cnt --quiet --emit-testbench out/tb --replay
+counter_step_w20.txt      | 0 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_step_chk.sv --top cnt --quiet --param W=20
+counter_step_w200.txt     | 0 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_step_chk.sv --top cnt --quiet --param W=200

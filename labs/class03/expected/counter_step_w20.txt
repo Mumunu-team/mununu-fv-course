@@ -1,0 +1,34 @@
+verify-auto: 2 properties verified, 0 unsupported assertion(s)
+  model: 2 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_step_chk.cnt_step_chk_sva_0: HOLDS
+        label: a_step
+        source: cnt_step_chk.sv:11
+        formula: nu X. (((!(en_i) || [] (q_o == q_o__past + 1))) && [] X)
+        involves: cnt.sv:1-4
+  [assert] i_step_chk.cnt_step_chk_sva_1: HOLDS
+        label: a_hold
+        source: cnt_step_chk.sv:13
+        formula: nu X. (((!((!(en_i))) || [] (q_o == q_o__past))) && [] X)
+        involves: cnt.sv:1-4
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 2 assertion(s): 2 definite (HOLDS), 0 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ⚠ scope [parameter-override] 1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.
+        A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.
+        · W=20
+  ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
+        Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ℹ [portfolio] portfolio-sequential: 2/2 properties decided
+        portfolio-sequential: 1 engine(s) ran (exact-symbolic); 2/2 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, decided-by:exact-symbolic=2
+  ℹ [plan-cost] `i_step_chk.cnt_step_chk_sva_0` (Safety, cone 41b ≤ 41b cap) → predicted `exact-symbolic`: safety/reachability, cone 41b ≤ 41b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_step_chk.cnt_step_chk_sva_1` (Safety, cone 41b ≤ 41b cap) → predicted `exact-symbolic`: safety/reachability, cone 41b ≤ 41b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 2/2 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.

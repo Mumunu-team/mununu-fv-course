@@ -15,9 +15,25 @@
 | 20 | VIOLATED | none printed | 2 |
 | 200 | UNKNOWN | — | 0 |
 
-- **W=20:** in the notes, `[witness-unavailable]`, which names the property and says "no counterexample path shipped" and "A VIOLATED without a path is still a VIOLATED". Its "within 60 cycles" is not explained by these runs: at W=8 a 128-step trace is printed.
+- **W=20:** in the notes, `[witness-unavailable]`, which names the property and says "no counterexample path shipped" and "A VIOLATED without a path is still a VIOLATED". Its "within 60 cycles" is the depth of the tool's last search for a path; the shortest path here is 2^19 = 524,288 cycles.
 - **W=200:** the reason line under the row, `bottom-reason [budget-expired] determinism=host-dependent`, suggests more time and warns that another machine may decide it. The scope note `[skip-over-cap-reason]` says the exact engine did not run because the property needs 201 register and input bits, more than its 192-bit cap, and suggests reducing the registers, for example by counter abstraction. More time does not help here: the top bit is set only after 2^199 enabled cycles.
 - **One sentence:** the truth did not change (the property is false at every width); what the tool could decide and show did.
+
+### A trace you can replay
+
+`cnt_start.sv`: VIOLATED, exit code 2, four steps (`q_o` = 524285, 524286, 524287, 524288), and `replay: match — 0 of 4 checks disagree`. `a_step` and `a_hold` hold on `cnt.sv` at W=20 and at W=200.
+
+- **Which design:** the second one, `cnt_start.sv`, whose reset value is 524,285. It is not a trace of `cnt.sv`.
+- **What proves it:** not the short trace. The tool checked the step lemmas on `cnt.sv`: with enable the value goes up by one, without it the value stays. The RTL resets `q_o` to zero (read in `cnt.sv`), and the checker has no assumes, so `en_i` is free. From these the counter reaches every value from zero, 524,288 included. That last step is an induction on the value, done on paper; no tool checked it. The induction proves the failure; the short trace shows its last four steps and gives the designer something to replay.
+- **Why W=8 is weaker:** W=8 is another design. It shows the same shape of failure, and that it carries over to W=20 is an argument by similarity. The near start plus the lemmas is an argument about the W=20 design itself.
+
+A sentence for this result:
+
+> `a_never_top` is violated on `cnt` at W=20 (exact engine, mununu 0.5.11, no trace printed: the shortest is 524,288 cycles). On a copy that resets to 524,285 the tool gives a 4-step trace, replayed in Verilator. That the original reaches 524,285 follows from `a_step` and `a_hold`, proven on the original, its reset to zero, and an induction done by hand.
+
+At W=200 the sentence is different, because no tool verdict stands behind it:
+
+> `a_never_top` on `cnt` at W=200 is unknown in mununu 0.5.11. `a_step` and `a_hold` hold at W=200 (abstracting engines). By hand, from those two lemmas and the reset to zero, the top bit is set after 2^199 enabled cycles. No trace.
 
 ## C
 

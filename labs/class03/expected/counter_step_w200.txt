@@ -1,0 +1,44 @@
+verify-auto: 2 properties verified, 0 unsupported assertion(s)
+  model: 2 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_step_chk.cnt_step_chk_sva_0: HOLDS
+        label: a_step
+        source: cnt_step_chk.sv:11
+        formula: nu X. (((!(en_i) || [] (q_o == q_o__past + 1))) && [] X)
+        involves: cnt.sv:1-4
+  [assert] i_step_chk.cnt_step_chk_sva_1: HOLDS
+        label: a_hold
+        source: cnt_step_chk.sv:13
+        formula: nu X. (((!((!(en_i))) || [] (q_o == q_o__past))) && [] X)
+        involves: cnt.sv:1-4
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 2 assertion(s): 2 definite (HOLDS), 0 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ⚠ scope [parameter-override] 1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.
+        A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.
+        · W=200
+  ⚠ scope [abstraction-posture] Portfolio run — 3 engines ran; the abstraction posture is PER ENGINE, not per report.
+        This report merges verdicts from 3 engines (exact-symbolic, symbolic, explicit). They do NOT share an abstraction posture: `exact-symbolic` bit-blasts the full state and cannot return ⊥, while `symbolic` (predicate-cube KMTS) and `explicit` abstract and can. So a ⊥ anywhere in this report came from an ABSTRACTING engine, and a definite verdict is sound under the posture of whichever engine produced it — see the `portfolio` note's `decided-by:` items for the per-engine counts. The single-engine wording this note carries by default ("no abstraction, so there is no ⊥") describes only the highest-precision engine and is NOT a statement about the merged report.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ⚠ scope [skip-over-cap-reason] `i_step_chk.cnt_step_chk_sva_0`: Skipped — the exact cone is 401 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (400 residual register bits > 192).
+        The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~400 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.
+        · en_i(1 bits)
+  ⚠ scope [skip-over-cap-reason] `i_step_chk.cnt_step_chk_sva_1`: Skipped — the exact cone is 401 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (400 residual register bits > 192).
+        The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~400 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.
+        · en_i(1 bits)
+  ℹ [portfolio] portfolio-sequential: 2/2 properties decided
+        portfolio-sequential: 3 engine(s) ran (exact-symbolic, symbolic, explicit); 2/2 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit, decided-by:explicit=1, decided-by:symbolic=1
+  ℹ [plan-cost] `i_step_chk.cnt_step_chk_sva_0` (Safety, cone 401b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 401b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_step_chk.cnt_step_chk_sva_1` (Safety, cone 401b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 401b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 2/2 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.
+  ℹ [portfolio-skip] 1 row-run(s) skipped: a later portfolio member does not re-run a row an earlier one decided
+        The sequential portfolio merges after each member and keeps the FIRST definite verdict, so a later member's work on a decided row could never change it. Since mununu#733 the member records those rows as `not-attempted` and spends nothing on them (measured: `keymgr_ctrl` 1 092 s → the exact engine's time alone). Trade-off: the merge's contradiction alarm no longer fires in sequential mode on a row a member skipped; the parallel mode and the census remain the differential check.
+        · symbolic: 0 row(s) left to an earlier member, explicit: 1 row(s) left to an earlier member
