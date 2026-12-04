@@ -1,0 +1,391 @@
+{
+  "properties": [
+    {
+      "name": "i_chk.reg_slice_chk_sva_0",
+      "label": "a_valid_held",
+      "kind": "assert",
+      "formula": "nu X. (((!((valid_o && (!(ready_i)))) || [] valid_o)) && [] X)",
+      "formula_language": "mu-calculus",
+      "source": {
+        "file": "reg_slice_chk_solution.sv",
+        "line": 12
+      },
+      "involves": [
+        {
+          "file": "reg_slice.sv",
+          "line": 4
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 5
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 6
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 8
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 9
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 13
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 15
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 17
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 20
+        }
+      ],
+      "outcome": "holds",
+      "detail": null,
+      "decided_by": "exact-symbolic",
+      "seeded_predicates": [],
+      "routing": {
+        "class": "Safety",
+        "cone_bits": 3,
+        "cap": 40,
+        "predicted_engine": "exact-symbolic"
+      }
+    },
+    {
+      "name": "i_chk.reg_slice_chk_sva_1",
+      "label": "a_data_stable",
+      "kind": "assert",
+      "formula": "nu X. (((!((valid_o && (!(ready_i)))) || [] (data_o == data_o__past))) && [] X)",
+      "formula_language": "mu-calculus",
+      "source": {
+        "file": "reg_slice_chk_solution.sv",
+        "line": 16
+      },
+      "involves": [
+        {
+          "file": "reg_slice.sv",
+          "line": 4
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 5
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 6
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 7
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 8
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 9
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 10
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 13
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 15
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 17
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 18
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 20
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 21
+        }
+      ],
+      "outcome": "holds",
+      "detail": null,
+      "decided_by": "explicit",
+      "seeded_predicates": [],
+      "wall_ms": 467,
+      "routing": {
+        "class": "Safety",
+        "cone_bits": 195,
+        "cap": 192,
+        "predicted_engine": "reach-portfolio"
+      }
+    },
+    {
+      "name": "i_chk.reg_slice_chk_sva_2",
+      "label": "c_transfer",
+      "kind": "cover",
+      "formula": "mu X. (((valid_o && ready_i)) || <> X)",
+      "formula_language": "mu-calculus",
+      "source": {
+        "file": "reg_slice_chk_solution.sv",
+        "line": 20
+      },
+      "involves": [
+        {
+          "file": "reg_slice.sv",
+          "line": 4
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 5
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 6
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 8
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 9
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 13
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 15
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 17
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 20
+        }
+      ],
+      "outcome": "holds",
+      "detail": null,
+      "decided_by": "exact-symbolic",
+      "seeded_predicates": [],
+      "routing": {
+        "class": "Reachability",
+        "cone_bits": 3,
+        "cap": 40,
+        "predicted_engine": "exact-symbolic"
+      }
+    },
+    {
+      "name": "i_chk.reg_slice_chk_sva_3",
+      "label": "c_waiting",
+      "kind": "cover",
+      "formula": "mu X. (((valid_o && (!(ready_i)))) || <> X)",
+      "formula_language": "mu-calculus",
+      "source": {
+        "file": "reg_slice_chk_solution.sv",
+        "line": 21
+      },
+      "involves": [
+        {
+          "file": "reg_slice.sv",
+          "line": 4
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 5
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 6
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 8
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 9
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 13
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 15
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 17
+        },
+        {
+          "file": "reg_slice.sv",
+          "line": 20
+        }
+      ],
+      "outcome": "holds",
+      "detail": null,
+      "decided_by": "exact-symbolic",
+      "seeded_predicates": [],
+      "routing": {
+        "class": "Reachability",
+        "cone_bits": 3,
+        "cap": 40,
+        "predicted_engine": "exact-symbolic"
+      }
+    }
+  ],
+  "unsupported": [],
+  "diagnostics": {
+    "state_register_count": 3,
+    "blackboxed_modules": [],
+    "gated_resets": [
+      "rst_ni=1"
+    ],
+    "auto_provided_stubs": [],
+    "frontend": "yosys-slang (read_slang)",
+    "config_values": [],
+    "cutpoints": [],
+    "source_map": {
+      "status": "available"
+    },
+    "fault_sites": []
+  },
+  "notes": [
+    {
+      "kind": "coverage-summary",
+      "level": "info",
+      "summary": "4 assertion(s): 4 definite (HOLDS), 0 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable",
+      "detail": "A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.",
+      "items": []
+    },
+    {
+      "kind": "parameter-override",
+      "level": "scope-caveat",
+      "summary": "1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.",
+      "detail": "A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.",
+      "items": [
+        "W=64"
+      ]
+    },
+    {
+      "kind": "abstraction-posture",
+      "level": "scope-caveat",
+      "summary": "Portfolio run — 3 engines ran; the abstraction posture is PER ENGINE, not per report.",
+      "detail": "This report merges verdicts from 3 engines (exact-symbolic, symbolic, explicit). They do NOT share an abstraction posture: `exact-symbolic` bit-blasts the full state and cannot return ⊥, while `symbolic` (predicate-cube KMTS) and `explicit` abstract and can. So a ⊥ anywhere in this report came from an ABSTRACTING engine, and a definite verdict is sound under the posture of whichever engine produced it — see the `portfolio` note's `decided-by:` items for the per-engine counts. The single-engine wording this note carries by default (\"no abstraction, so there is no ⊥\") describes only the highest-precision engine and is NOT a statement about the merged report.",
+      "items": [
+        "ran:exact-symbolic",
+        "ran:symbolic",
+        "ran:explicit"
+      ]
+    },
+    {
+      "kind": "reset-gating",
+      "level": "info",
+      "summary": "1 reset(s) pinned inactive.",
+      "detail": "The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).",
+      "items": [
+        "rst_ni=1"
+      ]
+    },
+    {
+      "kind": "skip-over-cap-reason",
+      "level": "scope-caveat",
+      "summary": "`i_chk.reg_slice_chk_sva_1`: Skipped — the exact cone is 195 register+input bits (> the 192-bit cap); config-value decidable even fully input-pinned (129 residual register bits ≤ 192).",
+      "detail": "The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. The cone is INPUT-inflated: pinning the 3 in-cone free input(s) below (66 bits) to representative constants (`--pin SIGNAL=VALUE`) drops the cone to ~129 register bits (≤ the 192-bit cap), so exact decides — a verdict scoped to the pinned configuration.",
+      "items": [
+        "data_i(64 bits)",
+        "ready_i(1 bits)",
+        "valid_i(1 bits)"
+      ]
+    },
+    {
+      "kind": "portfolio",
+      "level": "info",
+      "summary": "portfolio-sequential: 4/4 properties decided",
+      "detail": "portfolio-sequential: 3 engine(s) ran (exact-symbolic, symbolic, explicit); 4/4 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.",
+      "items": [
+        "ran:exact-symbolic",
+        "ran:symbolic",
+        "ran:explicit",
+        "decided-by:exact-symbolic=3",
+        "decided-by:explicit=1"
+      ]
+    },
+    {
+      "kind": "plan-cost",
+      "level": "info",
+      "summary": "`i_chk.reg_slice_chk_sva_0` (Safety, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
+      "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
+      "items": [],
+      "property": "i_chk.reg_slice_chk_sva_0"
+    },
+    {
+      "kind": "plan-cost",
+      "level": "info",
+      "summary": "`i_chk.reg_slice_chk_sva_1` (Safety, cone 195b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 195b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
+      "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
+      "items": [],
+      "property": "i_chk.reg_slice_chk_sva_1"
+    },
+    {
+      "kind": "plan-cost",
+      "level": "info",
+      "summary": "`i_chk.reg_slice_chk_sva_2` (Reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
+      "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
+      "items": [],
+      "property": "i_chk.reg_slice_chk_sva_2"
+    },
+    {
+      "kind": "plan-cost",
+      "level": "info",
+      "summary": "`i_chk.reg_slice_chk_sva_3` (Reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
+      "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
+      "items": [],
+      "property": "i_chk.reg_slice_chk_sva_3"
+    },
+    {
+      "kind": "plan-accuracy",
+      "level": "info",
+      "summary": "planner routing vs outcome: 4/4 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)",
+      "detail": "Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.",
+      "items": []
+    },
+    {
+      "kind": "portfolio-skip",
+      "level": "info",
+      "summary": "6 row-run(s) skipped: a later portfolio member does not re-run a row an earlier one decided",
+      "detail": "The sequential portfolio merges after each member and keeps the FIRST definite verdict, so a later member's work on a decided row could never change it. Since mununu#733 the member records those rows as `not-attempted` and spends nothing on them (measured: `keymgr_ctrl` 1 092 s → the exact engine's time alone). Trade-off: the merge's contradiction alarm no longer fires in sequential mode on a row a member skipped; the parallel mode and the census remain the differential check.",
+      "items": [
+        "symbolic: 3 row(s) left to an earlier member",
+        "explicit: 3 row(s) left to an earlier member"
+      ]
+    }
+  ],
+  "build": "7a3b6edcb447f198c7b669383a911daada767eba",
+  "build_clean": true,
+  "licence": {
+    "state": "evaluation",
+    "tier": "evaluation",
+    "expires": "2027-01-02"
+  }
+}

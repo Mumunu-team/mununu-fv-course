@@ -1,0 +1,554 @@
+verify-auto: 2 properties verified, 0 unsupported assertion(s)
+  model: 1 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_chk.cnt_top_chk_sva_0: VIOLATED (1 cell(s))
+        label: a_never_top
+        source: cnt_top_chk.sv:2
+        formula: nu X. (((!(q_o__bits7_7))) && [] X)
+        involves: cnt.sv:1-4
+        counterexample (reset -> violation):
+          [0] q_o=0
+              in: en_i=1
+          [1] q_o=1
+              in: en_i=1
+          [2] q_o=2
+              in: en_i=1
+          [3] q_o=3
+              in: en_i=1
+          [4] q_o=4
+              in: en_i=1
+          [5] q_o=5
+              in: en_i=1
+          [6] q_o=6
+              in: en_i=1
+          [7] q_o=7
+              in: en_i=1
+          [8] q_o=8
+              in: en_i=1
+          [9] q_o=9
+              in: en_i=1
+          [10] q_o=10
+              in: en_i=1
+          [11] q_o=11
+              in: en_i=1
+          [12] q_o=12
+              in: en_i=1
+          [13] q_o=13
+              in: en_i=1
+          [14] q_o=14
+              in: en_i=1
+          [15] q_o=15
+              in: en_i=1
+          [16] q_o=16
+              in: en_i=1
+          [17] q_o=17
+              in: en_i=1
+          [18] q_o=18
+              in: en_i=1
+          [19] q_o=19
+              in: en_i=1
+          [20] q_o=20
+              in: en_i=1
+          [21] q_o=21
+              in: en_i=1
+          [22] q_o=22
+              in: en_i=1
+          [23] q_o=23
+              in: en_i=1
+          [24] q_o=24
+              in: en_i=1
+          [25] q_o=25
+              in: en_i=1
+          [26] q_o=26
+              in: en_i=1
+          [27] q_o=27
+              in: en_i=1
+          [28] q_o=28
+              in: en_i=1
+          [29] q_o=29
+              in: en_i=1
+          [30] q_o=30
+              in: en_i=1
+          [31] q_o=31
+              in: en_i=1
+          [32] q_o=32
+              in: en_i=1
+          [33] q_o=33
+              in: en_i=1
+          [34] q_o=34
+              in: en_i=1
+          [35] q_o=35
+              in: en_i=1
+          [36] q_o=36
+              in: en_i=1
+          [37] q_o=37
+              in: en_i=1
+          [38] q_o=38
+              in: en_i=1
+          [39] q_o=39
+              in: en_i=1
+          [40] q_o=40
+              in: en_i=1
+          [41] q_o=41
+              in: en_i=1
+          [42] q_o=42
+              in: en_i=1
+          [43] q_o=43
+              in: en_i=1
+          [44] q_o=44
+              in: en_i=1
+          [45] q_o=45
+              in: en_i=1
+          [46] q_o=46
+              in: en_i=1
+          [47] q_o=47
+              in: en_i=1
+          [48] q_o=48
+              in: en_i=1
+          [49] q_o=49
+              in: en_i=1
+          [50] q_o=50
+              in: en_i=1
+          [51] q_o=51
+              in: en_i=1
+          [52] q_o=52
+              in: en_i=1
+          [53] q_o=53
+              in: en_i=1
+          [54] q_o=54
+              in: en_i=1
+          [55] q_o=55
+              in: en_i=1
+          [56] q_o=56
+              in: en_i=1
+          [57] q_o=57
+              in: en_i=1
+          [58] q_o=58
+              in: en_i=1
+          [59] q_o=59
+              in: en_i=1
+          [60] q_o=60
+              in: en_i=1
+          [61] q_o=61
+              in: en_i=1
+          [62] q_o=62
+              in: en_i=1
+          [63] q_o=63
+              in: en_i=1
+          [64] q_o=64
+              in: en_i=1
+          [65] q_o=65
+              in: en_i=1
+          [66] q_o=66
+              in: en_i=1
+          [67] q_o=67
+              in: en_i=1
+          [68] q_o=68
+              in: en_i=1
+          [69] q_o=69
+              in: en_i=1
+          [70] q_o=70
+              in: en_i=1
+          [71] q_o=71
+              in: en_i=1
+          [72] q_o=72
+              in: en_i=1
+          [73] q_o=73
+              in: en_i=1
+          [74] q_o=74
+              in: en_i=1
+          [75] q_o=75
+              in: en_i=1
+          [76] q_o=76
+              in: en_i=1
+          [77] q_o=77
+              in: en_i=1
+          [78] q_o=78
+              in: en_i=1
+          [79] q_o=79
+              in: en_i=1
+          [80] q_o=80
+              in: en_i=1
+          [81] q_o=81
+              in: en_i=1
+          [82] q_o=82
+              in: en_i=1
+          [83] q_o=83
+              in: en_i=1
+          [84] q_o=84
+              in: en_i=1
+          [85] q_o=85
+              in: en_i=1
+          [86] q_o=86
+              in: en_i=1
+          [87] q_o=87
+              in: en_i=1
+          [88] q_o=88
+              in: en_i=1
+          [89] q_o=89
+              in: en_i=1
+          [90] q_o=90
+              in: en_i=1
+          [91] q_o=91
+              in: en_i=1
+          [92] q_o=92
+              in: en_i=1
+          [93] q_o=93
+              in: en_i=1
+          [94] q_o=94
+              in: en_i=1
+          [95] q_o=95
+              in: en_i=1
+          [96] q_o=96
+              in: en_i=1
+          [97] q_o=97
+              in: en_i=1
+          [98] q_o=98
+              in: en_i=1
+          [99] q_o=99
+              in: en_i=1
+          [100] q_o=100
+              in: en_i=1
+          [101] q_o=101
+              in: en_i=1
+          [102] q_o=102
+              in: en_i=1
+          [103] q_o=103
+              in: en_i=1
+          [104] q_o=104
+              in: en_i=1
+          [105] q_o=105
+              in: en_i=1
+          [106] q_o=106
+              in: en_i=1
+          [107] q_o=107
+              in: en_i=1
+          [108] q_o=108
+              in: en_i=1
+          [109] q_o=109
+              in: en_i=1
+          [110] q_o=110
+              in: en_i=1
+          [111] q_o=111
+              in: en_i=1
+          [112] q_o=112
+              in: en_i=1
+          [113] q_o=113
+              in: en_i=1
+          [114] q_o=114
+              in: en_i=1
+          [115] q_o=115
+              in: en_i=1
+          [116] q_o=116
+              in: en_i=1
+          [117] q_o=117
+              in: en_i=1
+          [118] q_o=118
+              in: en_i=1
+          [119] q_o=119
+              in: en_i=1
+          [120] q_o=120
+              in: en_i=1
+          [121] q_o=121
+              in: en_i=1
+          [122] q_o=122
+              in: en_i=1
+          [123] q_o=123
+              in: en_i=1
+          [124] q_o=124
+              in: en_i=1
+          [125] q_o=125
+              in: en_i=1
+          [126] q_o=126
+              in: en_i=1
+          [127] q_o=127
+              in: en_i=1
+          [128] q_o=128
+              in: en_i=1
+        cells:
+          q_o ← cnt.sv:1 (register, assigned at cnt.sv:2)
+          en_i ← cnt.sv:1 (input)
+        slice:
+          [0] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [0] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [1] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [1] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [2] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [2] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [3] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [3] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [4] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [4] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [5] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [5] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [6] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [6] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [7] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [7] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [8] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [8] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [9] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [9] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [10] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [10] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [11] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [11] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [12] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [12] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [13] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [13] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [14] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [14] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [15] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [15] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [16] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [16] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [17] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [17] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [18] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [18] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [19] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [19] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [20] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [20] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [21] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [21] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [22] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [22] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [23] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [23] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [24] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [24] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [25] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [25] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [26] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [26] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [27] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [27] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [28] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [28] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [29] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [29] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [30] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [30] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [31] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [31] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [32] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [32] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [33] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [33] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [34] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [34] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [35] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [35] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [36] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [36] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [37] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [37] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [38] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [38] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [39] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [39] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [40] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [40] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [41] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [41] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [42] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [42] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [43] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [43] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [44] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [44] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [45] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [45] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [46] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [46] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [47] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [47] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [48] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [48] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [49] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [49] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [50] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [50] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [51] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [51] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [52] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [52] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [53] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [53] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [54] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [54] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [55] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [55] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [56] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [56] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [57] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [57] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [58] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [58] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [59] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [59] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [60] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [60] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [61] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [61] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [62] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [62] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [63] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [63] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [64] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [64] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [65] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [65] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [66] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [66] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [67] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [67] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [68] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [68] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [69] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [69] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [70] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [70] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [71] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [71] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [72] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [72] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [73] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [73] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [74] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [74] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [75] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [75] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [76] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [76] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [77] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [77] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [78] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [78] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [79] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [79] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [80] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [80] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [81] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [81] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [82] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [82] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [83] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [83] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [84] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [84] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [85] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [85] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [86] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [86] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [87] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [87] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [88] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [88] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [89] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [89] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [90] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [90] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [91] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [91] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [92] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [92] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [93] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [93] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [94] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [94] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [95] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [95] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [96] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [96] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [97] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [97] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [98] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [98] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [99] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [99] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [100] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [100] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [101] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [101] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [102] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [102] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [103] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [103] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [104] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [104] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [105] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [105] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [106] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [106] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [107] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [107] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [108] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [108] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [109] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [109] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [110] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [110] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [111] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [111] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [112] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [112] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [113] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [113] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [114] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [114] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [115] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [115] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [116] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [116] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [117] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [117] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [118] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [118] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [119] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [119] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [120] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [120] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [121] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [121] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [122] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [122] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [123] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [123] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [124] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [124] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [125] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [125] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [126] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [126] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [127] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+          [127] cnt.sv:4  else if (en_i) q_o <= q_o + 1'b1;
+          [128] cnt.sv:2  always_ff @(posedge clk_i or negedge rst_ni)
+  [cover] i_chk.cnt_top_chk_sva_1: HOLDS
+        label: c_counts
+        source: cnt_top_chk.sv:3
+        formula: mu X. (((q_o == 3)) || <> X)
+        involves: cnt.sv:1-4
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 2 assertion(s): 1 definite (HOLDS), 1 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ⚠ scope [parameter-override] 1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.
+        A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.
+        · W=8
+  ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
+        Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ℹ [portfolio] portfolio-sequential: 2/2 properties decided
+        portfolio-sequential: 1 engine(s) ran (exact-symbolic); 2/2 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, decided-by:exact-symbolic=2
+  ℹ [plan-cost] `i_chk.cnt_top_chk_sva_0` (Safety, cone 9b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 9b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.cnt_top_chk_sva_1` (Reachability, cone 9b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 9b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 2/2 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.

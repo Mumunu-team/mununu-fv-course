@@ -2,7 +2,7 @@
 
 A hands-on course in formal verification of digital hardware. It uses [mununu](https://github.com/Mumunu-team) as its main tool and, where mununu does not do the job, a named open-source tool (Verilator, SymbiYosys and others), with each result labelled as that tool's.
 
-> **Status: in preparation.** Two of 27 classes are published. The labs run in a container image that you build once from this repository; it fixes mununu at version 0.5.11. See [SETUP.md](SETUP.md).
+> **Status: in preparation.** Three of 27 classes are published. The labs run in a container image that you build once from this repository; it fixes mununu at version 0.5.11. See [SETUP.md](SETUP.md).
 
 ## Who it is for
 
@@ -34,7 +34,7 @@ Design and verification engineers who know RTL and simulation and want to use fo
 |---|---|---|---|
 | 1 | Why formal | [English](slides/class01.en.pdf) · [Español](slides/class01.es.pdf) | — |
 | 2 | First verdict | [English](slides/class02.en.pdf) · [Español](slides/class02.es.pdf) | [labs/class02](labs/class02/) |
-| 3 | Reading the report | in preparation | |
+| 3 | Reading the report | [English](slides/class03.en.pdf) · [Español](slides/class03.es.pdf) | [labs/class03](labs/class03/) |
 | 4 | Plan and environment | in preparation | |
 | 5 | The proof that proved nothing | in preparation | |
 | 6 | Safety and liveness | in preparation | |

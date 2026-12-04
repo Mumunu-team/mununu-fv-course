@@ -1,0 +1,39 @@
+verify-auto: 3 properties verified, 0 unsupported assertion(s)
+  model: 2 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] reg_slice_chk_sva_0: skipped — exact symbolic MC: predicate references unknown register/signal `vld`
+        label: a_valid_held
+        source: reg_slice_chk.sv:12
+        formula: nu X. (((!((vld && (!(rdy)))) || [] vld)) && [] X)
+  [cover] reg_slice_chk_sva_1: skipped — exact symbolic MC: predicate references unknown register/signal `vld`
+        label: c_transfer
+        source: reg_slice_chk.sv:16
+        formula: mu X. (((vld && rdy)) || <> X)
+  [cover] reg_slice_chk_sva_2: skipped — exact symbolic MC: predicate references unknown register/signal `vld`
+        label: c_waiting
+        source: reg_slice_chk.sv:17
+        formula: mu X. (((vld && (!(rdy)))) || <> X)
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 3 assertion(s): 0 definite (HOLDS), 0 violated, 0 unknown (⊥), 3 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ⚠ scope [abstraction-posture] Portfolio run — 3 engines ran; the abstraction posture is PER ENGINE, not per report.
+        This report merges verdicts from 3 engines (exact-symbolic, symbolic, explicit). They do NOT share an abstraction posture: `exact-symbolic` bit-blasts the full state and cannot return ⊥, while `symbolic` (predicate-cube KMTS) and `explicit` abstract and can. So a ⊥ anywhere in this report came from an ABSTRACTING engine, and a definite verdict is sound under the posture of whichever engine produced it — see the `portfolio` note's `decided-by:` items for the per-engine counts. The single-engine wording this note carries by default ("no abstraction, so there is no ⊥") describes only the highest-precision engine and is NOT a statement about the merged report.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ℹ [portfolio] portfolio-sequential: 0/3 properties decided
+        portfolio-sequential: 3 engine(s) ran (exact-symbolic, symbolic, explicit); 0/3 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit
+  ℹ [portfolio-replan] the ⊥ re-plan ran once, after every engine: 3 undecided row(s) re-planned, 0 decided
+        The portfolio members leave their ⊥ rows alone; the planner re-plans the MERGED report once, so the reach rescue is paid once per undecided row and never on a row another engine's main pass decides. Before this each member re-planned its own ⊥ rows.
+  ℹ [plan-cost] `reg_slice_chk_sva_0` (Safety, cone 0b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 0b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `reg_slice_chk_sva_1` (Reachability, cone 0b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 0b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `reg_slice_chk_sva_2` (Reachability, cone 0b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 0b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 0/3 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Divergences below — telemetry, never an error. A property routed to an engine that returned ⊥ is NOT a failed prediction, because no decidability was predicted: the routing says the engine was admissible on cone width, and width does not bound convergence (a 65-bit free counter grinds ~1M preimages while a 173-bit control cone decides). Read the property's own `bottom_reason` for why it did not converge.
+        · reg_slice_chk_sva_0: routed to `exact-symbolic` (admissible — not a forecast), outcome Skipped, reg_slice_chk_sva_1: routed to `exact-symbolic` (admissible — not a forecast), outcome Skipped, reg_slice_chk_sva_2: routed to `exact-symbolic` (admissible — not a forecast), outcome Skipped

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs Verilator from the course image on the files of this folder.
+#   ./verilator --lint-only -Wall planted_valid/reg_slice.sv
+MUNUNU_BIN=verilator exec "$(dirname "$0")/mununu" "$@"

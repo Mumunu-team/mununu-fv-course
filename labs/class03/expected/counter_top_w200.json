@@ -1,0 +1,246 @@
+{
+  "properties": [
+    {
+      "name": "i_chk.cnt_top_chk_sva_0",
+      "label": "a_never_top",
+      "kind": "assert",
+      "formula": "nu X. (((!(q_o__bits199_199))) && [] X)",
+      "formula_language": "mu-calculus",
+      "source": {
+        "file": "cnt_top_chk.sv",
+        "line": 2
+      },
+      "involves": [
+        {
+          "file": "cnt.sv",
+          "line": 1
+        },
+        {
+          "file": "cnt.sv",
+          "line": 2
+        },
+        {
+          "file": "cnt.sv",
+          "line": 3
+        },
+        {
+          "file": "cnt.sv",
+          "line": 4
+        }
+      ],
+      "outcome": "unknown",
+      "detail": "0 cell(s)",
+      "unknown_cells": 0,
+      "bottom_reason": {
+        "kind": "budget-expired",
+        "detail": "a WALL-CLOCK budget expired — retrying with more time is the right response here (MUNUNU_PROPERTY_BUDGET_MS for the property as a whole, MUNUNU_RESCUE_SLICE_MS for the ⊥ re-plan's per-step slice). HOST-DEPENDENT: the same command on a quieter or faster machine may DECIDE this property, so treat a gate failure here as a configuration result, not a verdict about the design",
+        "determinism": "host-dependent"
+      },
+      "seeded_predicates": [],
+      "portfolio": {
+        "decided_by": [],
+        "refused": [
+          {
+            "member": "exact",
+            "reason": "exact: symbolic bit-blaster: design has 202 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`"
+          },
+          {
+            "member": "pono",
+            "reason": "adapter/pono: `pono` exited with status exit status: 255 and no verdict: unknown\nb0"
+          }
+        ]
+      },
+      "wall_ms": 60093,
+      "routing": {
+        "class": "Safety",
+        "cone_bits": 201,
+        "cap": 192,
+        "predicted_engine": "reach-portfolio"
+      }
+    },
+    {
+      "name": "i_chk.cnt_top_chk_sva_1",
+      "label": "c_counts",
+      "kind": "cover",
+      "formula": "mu X. (((q_o == 3)) || <> X)",
+      "formula_language": "mu-calculus",
+      "source": {
+        "file": "cnt_top_chk.sv",
+        "line": 3
+      },
+      "involves": [
+        {
+          "file": "cnt.sv",
+          "line": 1
+        },
+        {
+          "file": "cnt.sv",
+          "line": 2
+        },
+        {
+          "file": "cnt.sv",
+          "line": 3
+        },
+        {
+          "file": "cnt.sv",
+          "line": 4
+        }
+      ],
+      "outcome": "holds",
+      "detail": null,
+      "decided_by": "reach-rescue",
+      "seeded_predicates": [],
+      "portfolio": {
+        "decided_by": [
+          "native",
+          "btormc",
+          "pono",
+          "ric3"
+        ],
+        "refused": [
+          {
+            "member": "exact",
+            "reason": "exact: symbolic bit-blaster: design has 202 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`"
+          }
+        ]
+      },
+      "wall_ms": 336,
+      "routing": {
+        "class": "Reachability",
+        "cone_bits": 201,
+        "cap": 192,
+        "predicted_engine": "reach-portfolio"
+      }
+    }
+  ],
+  "unsupported": [],
+  "diagnostics": {
+    "state_register_count": 1,
+    "blackboxed_modules": [],
+    "gated_resets": [
+      "rst_ni=1"
+    ],
+    "auto_provided_stubs": [],
+    "frontend": "yosys-slang (read_slang)",
+    "config_values": [],
+    "cutpoints": [],
+    "source_map": {
+      "status": "available"
+    },
+    "fault_sites": []
+  },
+  "notes": [
+    {
+      "kind": "coverage-summary",
+      "level": "info",
+      "summary": "2 assertion(s): 1 definite (HOLDS), 0 violated, 1 unknown (⊥), 0 skipped; 0 untranslatable",
+      "detail": "A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.",
+      "items": []
+    },
+    {
+      "kind": "parameter-override",
+      "level": "scope-caveat",
+      "summary": "1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.",
+      "detail": "A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.",
+      "items": [
+        "W=200"
+      ]
+    },
+    {
+      "kind": "abstraction-posture",
+      "level": "scope-caveat",
+      "summary": "Portfolio run — 3 engines ran; the abstraction posture is PER ENGINE, not per report.",
+      "detail": "This report merges verdicts from 3 engines (exact-symbolic, symbolic, explicit). They do NOT share an abstraction posture: `exact-symbolic` bit-blasts the full state and cannot return ⊥, while `symbolic` (predicate-cube KMTS) and `explicit` abstract and can. So a ⊥ anywhere in this report came from an ABSTRACTING engine, and a definite verdict is sound under the posture of whichever engine produced it — see the `portfolio` note's `decided-by:` items for the per-engine counts. The single-engine wording this note carries by default (\"no abstraction, so there is no ⊥\") describes only the highest-precision engine and is NOT a statement about the merged report.",
+      "items": [
+        "ran:exact-symbolic",
+        "ran:symbolic",
+        "ran:explicit"
+      ]
+    },
+    {
+      "kind": "reset-gating",
+      "level": "info",
+      "summary": "1 reset(s) pinned inactive.",
+      "detail": "The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).",
+      "items": [
+        "rst_ni=1"
+      ]
+    },
+    {
+      "kind": "skip-over-cap-reason",
+      "level": "scope-caveat",
+      "summary": "`i_chk.cnt_top_chk_sva_0`: Skipped — the exact cone is 201 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (200 residual register bits > 192).",
+      "detail": "The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~200 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.",
+      "items": [
+        "en_i(1 bits)"
+      ]
+    },
+    {
+      "kind": "skip-over-cap-reason",
+      "level": "scope-caveat",
+      "summary": "`i_chk.cnt_top_chk_sva_1`: Skipped — the exact cone is 201 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (200 residual register bits > 192).",
+      "detail": "The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~200 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.",
+      "items": [
+        "en_i(1 bits)"
+      ]
+    },
+    {
+      "kind": "portfolio",
+      "level": "info",
+      "summary": "portfolio-sequential: 0/2 properties decided",
+      "detail": "portfolio-sequential: 3 engine(s) ran (exact-symbolic, symbolic, explicit); 0/2 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.",
+      "items": [
+        "ran:exact-symbolic",
+        "ran:symbolic",
+        "ran:explicit"
+      ]
+    },
+    {
+      "kind": "reachability-rescue",
+      "level": "info",
+      "summary": "`i_chk.cnt_top_chk_sva_1`: the cube abstraction left ⊥; the reachability portfolio decided it HOLDS on the dual `AG !p` (engine(s): native, btormc, pono, ric3)",
+      "detail": "`EF p` holds iff some initial state reaches `p` under some input sequence — exactly the `bad := p` reachability the portfolio decides. A reachable `bad` is a concrete path to `p` (HOLDS); a proof that `bad` is unreachable is a proof that `p` is never reached from reset (VIOLATED, with the target atoms as the witness). Sound in both directions: every portfolio member is sound and a disagreement raises a contradiction alarm rather than a verdict.",
+      "items": [],
+      "property": "i_chk.cnt_top_chk_sva_1"
+    },
+    {
+      "kind": "portfolio-replan",
+      "level": "info",
+      "summary": "the ⊥ re-plan ran once, after every engine: 2 undecided row(s) re-planned, 1 decided",
+      "detail": "The portfolio members leave their ⊥ rows alone; the planner re-plans the MERGED report once, so the reach rescue is paid once per undecided row and never on a row another engine's main pass decides. Before this each member re-planned its own ⊥ rows.",
+      "items": []
+    },
+    {
+      "kind": "plan-cost",
+      "level": "info",
+      "summary": "`i_chk.cnt_top_chk_sva_0` (Safety, cone 201b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
+      "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
+      "items": [],
+      "property": "i_chk.cnt_top_chk_sva_0"
+    },
+    {
+      "kind": "plan-cost",
+      "level": "info",
+      "summary": "`i_chk.cnt_top_chk_sva_1` (Reachability, cone 201b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
+      "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
+      "items": [],
+      "property": "i_chk.cnt_top_chk_sva_1"
+    },
+    {
+      "kind": "plan-accuracy",
+      "level": "info",
+      "summary": "planner routing vs outcome: 1/2 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)",
+      "detail": "Divergences below — telemetry, never an error. A property routed to an engine that returned ⊥ is NOT a failed prediction, because no decidability was predicted: the routing says the engine was admissible on cone width, and width does not bound convergence (a 65-bit free counter grinds ~1M preimages while a 173-bit control cone decides). Read the property's own `bottom_reason` for why it did not converge.",
+      "items": [
+        "i_chk.cnt_top_chk_sva_0: routed to `reach-portfolio` (admissible — not a forecast), outcome ⊥"
+      ]
+    }
+  ],
+  "build": "7a3b6edcb447f198c7b669383a911daada767eba",
+  "build_clean": true,
+  "licence": {
+    "state": "evaluation",
+    "tier": "evaluation",
+    "expires": "2027-01-02"
+  }
+}

@@ -1,0 +1,11 @@
+# recorded file | expected exit code | tool | arguments
+# W=20 and W=200 of the counter are not rerun here: they are slow, and W=200 depends on the machine.
+slice_planted.txt         | 2 | mununu | sv verify-auto slice/planted_valid/reg_slice.sv --source slice/checker/reg_slice_chk.sv --top reg_slice --quiet
+slice_fixed.txt           | 0 | mununu | sv verify-auto slice/fixed/reg_slice.sv --source slice/checker/reg_slice_chk.sv --top reg_slice --quiet
+slice_fixed_w64.txt       | 0 | mununu | sv verify-auto slice/fixed/reg_slice.sv --source slice/checker/reg_slice_chk_solution.sv --top reg_slice --quiet --param W=64
+slice_fixed_w1024.txt     | 0 | mununu | sv verify-auto slice/fixed/reg_slice.sv --source slice/checker/reg_slice_chk_solution.sv --top reg_slice --quiet --param W=1024
+slice_unreached_cover.txt | 2 | mununu | sv verify-auto slice/fixed/reg_slice.sv --source slice/unreached/reg_slice_chk.sv --top reg_slice --quiet
+slice_all_skipped.txt     | 0 | mununu | sv verify-auto slice/fixed/reg_slice.sv --source slice/skipped/reg_slice_chk.sv --top reg_slice --quiet
+counter_top_w8.txt        | 2 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_top_chk.sv --top cnt --quiet --param W=8
+counter_200_w7.txt        | 0 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_200_chk.sv --top cnt --quiet --param W=7
+counter_200_w8.txt        | 2 | mununu | sv verify-auto counter/cnt.sv --source counter/cnt_200_chk.sv --top cnt --quiet --param W=8

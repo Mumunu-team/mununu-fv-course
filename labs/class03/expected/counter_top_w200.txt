@@ -1,0 +1,47 @@
+verify-auto: 2 properties verified, 0 unsupported assertion(s)
+  model: 1 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_chk.cnt_top_chk_sva_0: UNKNOWN/⊥ (0 cell(s))
+        label: a_never_top
+        source: cnt_top_chk.sv:2
+        formula: nu X. (((!(q_o__bits199_199))) && [] X)
+        involves: cnt.sv:1-4
+        bottom-reason [budget-expired] determinism=host-dependent: a WALL-CLOCK budget expired — retrying with more time is the right response here (MUNUNU_PROPERTY_BUDGET_MS for the property as a whole, MUNUNU_RESCUE_SLICE_MS for the ⊥ re-plan's per-step slice). HOST-DEPENDENT: the same command on a quieter or faster machine may DECIDE this property, so treat a gate failure here as a configuration result, not a verdict about the design
+  [cover] i_chk.cnt_top_chk_sva_1: HOLDS
+        label: c_counts
+        source: cnt_top_chk.sv:3
+        formula: mu X. (((q_o == 3)) || <> X)
+        involves: cnt.sv:1-4
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 2 assertion(s): 1 definite (HOLDS), 0 violated, 1 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ⚠ scope [parameter-override] 1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.
+        A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.
+        · W=200
+  ⚠ scope [abstraction-posture] Portfolio run — 3 engines ran; the abstraction posture is PER ENGINE, not per report.
+        This report merges verdicts from 3 engines (exact-symbolic, symbolic, explicit). They do NOT share an abstraction posture: `exact-symbolic` bit-blasts the full state and cannot return ⊥, while `symbolic` (predicate-cube KMTS) and `explicit` abstract and can. So a ⊥ anywhere in this report came from an ABSTRACTING engine, and a definite verdict is sound under the posture of whichever engine produced it — see the `portfolio` note's `decided-by:` items for the per-engine counts. The single-engine wording this note carries by default ("no abstraction, so there is no ⊥") describes only the highest-precision engine and is NOT a statement about the merged report.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ⚠ scope [skip-over-cap-reason] `i_chk.cnt_top_chk_sva_0`: Skipped — the exact cone is 201 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (200 residual register bits > 192).
+        The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~200 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.
+        · en_i(1 bits)
+  ⚠ scope [skip-over-cap-reason] `i_chk.cnt_top_chk_sva_1`: Skipped — the exact cone is 201 register+input bits (> the 192-bit cap); register-dominated even fully input-pinned (200 residual register bits > 192).
+        The exact engine bit-blasts a property's cone-of-influence; this cone exceeds the bit cap, so it bailed to Skipped. This cone is REGISTER-dominated: even pinning ALL 1 in-cone free input(s) (1 bits) leaves ~200 register bits (still > the 192-bit cap), so `--pin` CANNOT bring it under the cap. The decidable lever here is sound register reduction — structural compression (one-hot re-encode, counter abstraction) or a cutpoint (safety-posture only; unsound for νμ) — not input concretization.
+        · en_i(1 bits)
+  ℹ [portfolio] portfolio-sequential: 0/2 properties decided
+        portfolio-sequential: 3 engine(s) ran (exact-symbolic, symbolic, explicit); 0/2 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit
+  ℹ [reachability-rescue] `i_chk.cnt_top_chk_sva_1`: the cube abstraction left ⊥; the reachability portfolio decided it HOLDS on the dual `AG !p` (engine(s): native, btormc, pono, ric3)
+        `EF p` holds iff some initial state reaches `p` under some input sequence — exactly the `bad := p` reachability the portfolio decides. A reachable `bad` is a concrete path to `p` (HOLDS); a proof that `bad` is unreachable is a proof that `p` is never reached from reset (VIOLATED, with the target atoms as the witness). Sound in both directions: every portfolio member is sound and a disagreement raises a contradiction alarm rather than a verdict.
+  ℹ [portfolio-replan] the ⊥ re-plan ran once, after every engine: 2 undecided row(s) re-planned, 1 decided
+        The portfolio members leave their ⊥ rows alone; the planner re-plans the MERGED report once, so the reach rescue is paid once per undecided row and never on a row another engine's main pass decides. Before this each member re-planned its own ⊥ rows.
+  ℹ [plan-cost] `i_chk.cnt_top_chk_sva_0` (Safety, cone 201b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.cnt_top_chk_sva_1` (Reachability, cone 201b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 1/2 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Divergences below — telemetry, never an error. A property routed to an engine that returned ⊥ is NOT a failed prediction, because no decidability was predicted: the routing says the engine was admissible on cone width, and width does not bound convergence (a 65-bit free counter grinds ~1M preimages while a 173-bit control cone decides). Read the property's own `bottom_reason` for why it did not converge.
+        · i_chk.cnt_top_chk_sva_0: routed to `reach-portfolio` (admissible — not a forecast), outcome ⊥

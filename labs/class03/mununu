@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs mununu from the course image on the files of this folder.
+#   ./mununu --version
+# The image is built once from the Dockerfile at the top of the course repository:
+#   docker build -t mununu-fv-course:0.5.11 .
+# COURSE_IMAGE chooses another image; MUNUNU_BIN another program inside it (sby, verilator, slang);
+# COURSE_DOCKER_ARGS adds arguments to docker run.
+IMAGE="${COURSE_IMAGE:-mununu-fv-course:0.5.11}"
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "The course image $IMAGE is not on this machine." >&2
+  echo "Build it once, from the top folder of the course repository:" >&2
+  echo "    docker build -t mununu-fv-course:0.5.11 ." >&2
+  echo "See SETUP.md." >&2
+  exit 1
+fi
+exec docker run --rm -v "$PWD":/work -w /work $COURSE_DOCKER_ARGS \
+  --entrypoint "${MUNUNU_BIN:-mununu}" "$IMAGE" "$@"
