@@ -1,0 +1,40 @@
+verify-auto: 1 property verified, 0 unsupported assertion(s)
+  model: 2 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_chk.tog_chk_sva_0: VIOLATED (1 cell(s))
+        label: a_same
+        source: tog_chk.sv:2
+        formula: nu X. (((a_o == b_o)) && [] X)
+        involves: tog.sv:4-7, 9-13
+        counterexample (reset -> violation):
+          [0] a_q=1, b_q=0
+              in: en_i=0
+        cells:
+          a_q ← tog.sv:9 (register, assigned at tog.sv:10)
+          b_q ← tog.sv:9 (register, assigned at tog.sv:11)
+          en_i ← tog.sv:5 (input)
+        slice:
+          [0] tog.sv:10  always_ff @(posedge clk_i) if (en_i) a_q <= !a_q;          // no reset
+          [0] tog.sv:11  always_ff @(posedge clk_i or negedge rst_ni)
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 1 assertion(s): 0 definite (HOLDS), 1 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
+        Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ℹ [free-start-values] 1 register(s) start at any value: the design does not initialise them and the reset pinned inactive (rst_ni=1) does not give them a value
+        Every value of these registers is a start state of the model: a_q. A HOLDS is for every such value. A VIOLATED may start from one of them; the rows that can are listed in their own notes. To fix a register's start value, reset it in the RTL or give it a declaration initializer (`logic q = 1'b0;`).
+        · a_q
+  ⚠ scope [violated-from-free-start] i_chk.tog_chk_sva_0: VIOLATED, and 1 register(s) it reads start at any value
+        The counterexample may start from a value of a_q that the design never establishes. It is a run of the design as written: nothing resets or initialises those registers. If the hardware cannot start there, reset the register in the RTL or give it a declaration initializer, and run again.
+        · a_q
+  ℹ [portfolio] portfolio-sequential: 1/1 properties decided
+        portfolio-sequential: 1 engine(s) ran (exact-symbolic); 1/1 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, decided-by:exact-symbolic=1
+  ℹ [plan-cost] `i_chk.tog_chk_sva_0` (safety, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 1/1 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.

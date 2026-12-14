@@ -1,0 +1,41 @@
+verify-auto: 1 property verified, 0 unsupported assertion(s)
+  model: 5 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assert] i_chk.fifo_mem_chk_sva_0: VIOLATED (1 cell(s))
+        label: a_mem_zero
+        source: fifo_mem_chk.sv:11
+        formula: nu X. (((!((!(i_chk.pushed_q))) || (data_o == 0))) && [] X)
+        involves: fifo.sv:5-9, 14-15, 20, 22, 24-25, 28-29, 33; fifo_mem_chk.sv:8-10
+        counterexample (reset -> violation):
+          [0] count_q=0, i_chk.pushed_q=0, rptr_q=0, wptr_q=0
+              in: data_i=0, pop_i=0, push_i=0
+        cells:
+          count_q ← fifo.sv:16 (register, assigned at fifo.sv:22)
+          i_chk.pushed_q ← fifo_mem_chk.sv:8 (register, assigned at fifo_mem_chk.sv:9)
+          rptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          wptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          data_i ← fifo.sv:7 (input)
+          pop_i ← fifo.sv:8 (input)
+          push_i ← fifo.sv:6 (input)
+        slice:
+          [0] fifo.sv:14  logic [W-1:0]  mem [DEPTH];
+          [0] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [0] fifo.sv:33  always_ff @(posedge clk_i) if (push_i) mem[wptr_q] <= data_i;
+          [0] fifo_mem_chk.sv:9  always_ff @(posedge clk_i or negedge rst_ni)
+        slice: widened — cell type(s) the evaluator does not know, their whole fan-in kept: $mem_v2; register(s) or input(s) with no value in the trace, left unknown and every arm they fed kept: clk_i
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 1 assertion(s): 0 definite (HOLDS), 1 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ⚠ scope [abstraction-posture] Portfolio run — 3 engines ran; the abstraction posture is PER ENGINE, not per report.
+        This report merges verdicts from 3 engines (exact-symbolic, symbolic, explicit). They do NOT share an abstraction posture: `exact-symbolic` bit-blasts the full state and cannot return ⊥, while `symbolic` (predicate-cube KMTS) and `explicit` abstract and can. So a ⊥ anywhere in this report came from an ABSTRACTING engine, and a definite verdict is sound under the posture of whichever engine produced it — see the `portfolio` note's `decided-by:` items for the per-engine counts. The single-engine wording this note carries by default ("no abstraction, so there is no ⊥") describes only the highest-precision engine and is NOT a statement about the merged report.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ℹ [free-start-values] 1 register(s) start at any value: the design does not initialise them and the reset pinned inactive (rst_ni=1) does not give them a value
+        Every value of these registers is a start state of the model: mem. A HOLDS is for every such value. A VIOLATED may start from one of them; the rows that can are listed in their own notes. To fix a register's start value, reset it in the RTL or give it a declaration initializer (`logic q = 1'b0;`).
+        · mem
+  ℹ [portfolio] portfolio-sequential: 1/1 properties decided
+        portfolio-sequential: 3 engine(s) ran (exact-symbolic, symbolic, explicit); 1/1 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, ran:symbolic, ran:explicit, decided-by:explicit=1

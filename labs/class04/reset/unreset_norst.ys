@@ -1,0 +1,6 @@
+# Lists the registers and memories of reset/fifo_norst.sv that no reset sets.
+read_verilog -sv reset/fifo_norst.sv
+prep -top fifo
+opt_dff
+tee -o /dev/stdout select -list t:$dff t:$dffe %co1 w:* %i
+tee -o /dev/stdout select -list t:$mem_v2

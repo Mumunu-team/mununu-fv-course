@@ -15,7 +15,7 @@ On Windows, use a WSL 2 terminal: the wrapper script is a shell script.
 From the top folder of the repository:
 
 ```sh
-docker build -t mununu-fv-course:0.5.11 .
+docker build -t mununu-fv-course:0.5.12 .
 ```
 
 The build downloads mununu and the open-source tools, checks each download against a recorded checksum, and fails if a tool is not the version below. It took about seven minutes on the laptop where the course was written, most of it one large download and its unpacking.
@@ -30,7 +30,7 @@ cd labs/class02
 Expected:
 
 ```
-mununu 0.5.11 (7a3b6ed)
+mununu 0.5.12 (e057ca6)
 ```
 
 If a version is printed, the setup works. This is the smoke test the classes start with.
@@ -47,7 +47,7 @@ This reruns every lab run in the image and compares the verdicts with the record
 
 | Tool | Version | Where it comes from |
 |---|---|---|
-| mununu | 0.5.11 | its public release archive |
+| mununu | 0.5.12 | its public release archive |
 | Verilator | 5.051 | oss-cad-suite 2026-08-24 |
 | Yosys, the slang reader, SymbiYosys, slang | as shipped in the suite | oss-cad-suite 2026-08-24 |
 
@@ -63,7 +63,7 @@ It reads three optional environment variables:
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `COURSE_IMAGE` | the container image | `mununu-fv-course:0.5.11` |
+| `COURSE_IMAGE` | the container image | `mununu-fv-course:0.5.12` |
 | `MUNUNU_BIN` | the program to run inside the image (`sby`, `verilator`, `slang`) | `mununu` |
 | `COURSE_DOCKER_ARGS` | extra arguments for `docker run` | none |
 

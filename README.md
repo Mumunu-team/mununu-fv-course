@@ -2,7 +2,7 @@
 
 A hands-on course in formal verification of digital hardware. It uses [mununu](https://github.com/Mumunu-team) as its main tool and, where mununu does not do the job, a named open-source tool (Verilator, SymbiYosys and others), with each result labelled as that tool's.
 
-> **Status: in preparation.** Three of 27 classes are published. The labs run in a container image that you build once from this repository; it fixes mununu at version 0.5.11. See [SETUP.md](SETUP.md).
+> **Status: in preparation.** Four of 27 classes are published. The labs run in a container image that you build once from this repository; it fixes mununu at version 0.5.12. See [SETUP.md](SETUP.md).
 
 ## Who it is for
 
@@ -35,7 +35,7 @@ Design and verification engineers who know RTL and simulation and want to use fo
 | 1 | Why formal | [English](slides/class01.en.pdf) · [Español](slides/class01.es.pdf) | — |
 | 2 | First verdict | [English](slides/class02.en.pdf) · [Español](slides/class02.es.pdf) | [labs/class02](labs/class02/) |
 | 3 | Reading the report | [English](slides/class03.en.pdf) · [Español](slides/class03.es.pdf) | [labs/class03](labs/class03/) |
-| 4 | Plan and environment | in preparation | |
+| 4 | Plan and environment | [English](slides/class04.en.pdf) · [Español](slides/class04.es.pdf) | [labs/class04](labs/class04/) |
 | 5 | The proof that proved nothing | in preparation | |
 | 6 | Safety and liveness | in preparation | |
 | 7 | Starvation in the arbiter | in preparation | |
@@ -54,7 +54,7 @@ Design and verification engineers who know RTL and simulation and want to use fo
 ```
 slides/     classNN.en.pdf, classNN.es.pdf
 labs/       classNN/   design files, checkers, expected outputs, a README
-Dockerfile  the course image: mununu 0.5.11 and the open-source tools, all at fixed versions
+Dockerfile  the course image: mununu 0.5.12 and the open-source tools, all at fixed versions
 SETUP.md    how to build the image and test it
 check.sh    reruns every lab run in the image and compares with the expected outputs
 ```

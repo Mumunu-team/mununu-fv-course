@@ -1,0 +1,194 @@
+verify-auto: 13 properties verified, 0 unsupported assertion(s)
+  model: 6 state register(s)
+  reset-gated (pinned inactive): rst_ni=1
+  [assume] i_fifo.i_chk.fifo_chk_sva_0: HOLDS
+        label: m_no_push_full
+        source: fifo_chk.sv:14
+        formula: nu X. (((!(i_fifo.full_o) || (!(push)))) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 10; sender.sv:6-7, 10
+  [assume] i_fifo.i_chk.fifo_chk_sva_1: VIOLATED (1 cell(s))
+        label: m_no_pop_empty
+        source: fifo_chk.sv:15
+        formula: nu X. (((!(i_fifo.empty_o) || (!(pop_i)))) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 8, 10; sender.sv:6-7, 10
+        counterexample (reset -> violation):
+          [0] data=0, i_fifo.count_q=0, i_fifo.i_chk.first_q=1, i_fifo.rptr_q=0, i_fifo.wptr_q=0
+              in: have_i=0, pop_i=1
+        cells:
+          data ← pair.sv:11 (register, assigned at sender.sv:11)
+          i_fifo.count_q ← fifo.sv:16 (register, assigned at fifo.sv:22)
+          i_fifo.i_chk.first_q ← fifo_chk.sv:19 (register, assigned at fifo_chk.sv:20)
+          i_fifo.rptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          i_fifo.wptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          have_i ← pair.sv:5 (input)
+          pop_i ← pair.sv:6 (input)
+        slice:
+          [0] fifo.sv:19  assign empty_o = (count_q == '0);
+          [0] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+        slice: widened — cell type(s) the evaluator does not know, their whole fan-in kept: $mem_v2
+  [assert] i_fifo.i_chk.fifo_chk_sva_2: HOLDS
+        label: a_reset_empty
+        source: fifo_chk.sv:22
+        formula: nu X. (((!(i_fifo.i_chk.first_q) || (i_fifo.empty_o && (!(i_fifo.full_o))))) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10, 19-21; pair.sv:4-6, 8, 10; sender.sv:6-7, 10
+  [assert] i_fifo.i_chk.fifo_chk_sva_3: HOLDS
+        label: a_not_both
+        source: fifo_chk.sv:25
+        formula: nu X. (((!((i_fifo.full_o && i_fifo.empty_o)))) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 8, 10; sender.sv:6-7, 10
+  [assert] i_fifo.i_chk.fifo_chk_sva_4: HOLDS
+        label: a_full_stays
+        source: fifo_chk.sv:27
+        formula: nu X. (((!((i_fifo.full_o && (!(pop_i)))) || [] i_fifo.full_o)) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 10; sender.sv:6-7, 10
+  [assert] i_fifo.i_chk.fifo_chk_sva_5: VIOLATED (1 cell(s))
+        label: a_empty_stays
+        source: fifo_chk.sv:29
+        formula: nu X. (((!((i_fifo.empty_o && (!(push)))) || [] i_fifo.empty_o)) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 8, 10; sender.sv:6-7, 10
+        counterexample (reset -> violation):
+          [0] data=0, i_fifo.count_q=0, i_fifo.i_chk.first_q=1, i_fifo.rptr_q=0, i_fifo.wptr_q=0
+              in: have_i=0, pop_i=1
+          [1] data=0, i_fifo.count_q=7, i_fifo.i_chk.first_q=0, i_fifo.rptr_q=1, i_fifo.wptr_q=0
+              in: have_i=0, pop_i=0
+          (2 monitor cell(s) per step not shown: the property monitor's latches and $past shadows; --json lists them under steps[].monitor)
+        cells:
+          data ← pair.sv:11 (register, assigned at sender.sv:11)
+          i_fifo.count_q ← fifo.sv:16 (register, assigned at fifo.sv:22)
+          i_fifo.i_chk.first_q ← fifo_chk.sv:19 (register, assigned at fifo_chk.sv:20)
+          i_fifo.rptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          i_fifo.wptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          have_i ← pair.sv:5 (input)
+          pop_i ← pair.sv:6 (input)
+        slice:
+          [0] fifo.sv:19  assign empty_o = (count_q == '0);
+          [0] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [0] fifo.sv:30  count_q <= count_q + (AW+1)'(push_i) - (AW+1)'(pop_i);
+          [0] sender.sv:10  assign push_o = have_i && !full_i;
+          [1] fifo.sv:19  assign empty_o = (count_q == '0);
+          [1] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [1] sender.sv:10  assign push_o = have_i && !full_i;
+        slice: widened — cell type(s) the evaluator does not know, their whole fan-in kept: $mem_v2
+  [assert] i_fifo.i_chk.fifo_chk_sva_6: VIOLATED (1 cell(s))
+        label: a_push_fills
+        source: fifo_chk.sv:31
+        formula: nu X. (((!((i_fifo.empty_o && push)) || [] (!(i_fifo.empty_o)))) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 8, 10; sender.sv:6-7, 10
+        counterexample (reset -> violation):
+          [0] data=0, i_fifo.count_q=0, i_fifo.i_chk.first_q=1, i_fifo.rptr_q=0, i_fifo.wptr_q=0
+              in: have_i=1, pop_i=1
+          [1] data=1, i_fifo.count_q=0, i_fifo.i_chk.first_q=0, i_fifo.rptr_q=1, i_fifo.wptr_q=1
+              in: have_i=0, pop_i=0
+          (2 monitor cell(s) per step not shown: the property monitor's latches and $past shadows; --json lists them under steps[].monitor)
+        cells:
+          data ← pair.sv:11 (register, assigned at sender.sv:11)
+          i_fifo.count_q ← fifo.sv:16 (register, assigned at fifo.sv:22)
+          i_fifo.i_chk.first_q ← fifo_chk.sv:19 (register, assigned at fifo_chk.sv:20)
+          i_fifo.rptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          i_fifo.wptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          have_i ← pair.sv:5 (input)
+          pop_i ← pair.sv:6 (input)
+        slice:
+          [0] fifo.sv:18  assign full_o  = (count_q == (AW+1)'(DEPTH));
+          [0] fifo.sv:19  assign empty_o = (count_q == '0);
+          [0] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [0] fifo.sv:30  count_q <= count_q + (AW+1)'(push_i) - (AW+1)'(pop_i);
+          [0] sender.sv:10  assign push_o = have_i && !full_i;
+          [1] fifo.sv:19  assign empty_o = (count_q == '0);
+          [1] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [1] sender.sv:10  assign push_o = have_i && !full_i;
+        slice: widened — cell type(s) the evaluator does not know, their whole fan-in kept: $mem_v2
+  [assert] i_fifo.i_chk.fifo_chk_sva_7: HOLDS
+        label: a_pop_frees
+        source: fifo_chk.sv:33
+        formula: nu X. (((!((i_fifo.full_o && pop_i)) || [] (!(i_fifo.full_o)))) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 10; sender.sv:6-7, 10
+  [assert] i_fifo.i_chk.fifo_chk_sva_8: VIOLATED (1 cell(s))
+        label: a_count_max
+        source: fifo_chk.sv:35
+        formula: nu X. (((i_fifo.count_q <= 4)) && [] X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 10; sender.sv:6-7, 10
+        counterexample (reset -> violation):
+          [0] data=0, i_fifo.count_q=0, i_fifo.i_chk.first_q=1, i_fifo.rptr_q=0, i_fifo.wptr_q=0
+              in: have_i=0, pop_i=1
+          [1] data=0, i_fifo.count_q=7, i_fifo.i_chk.first_q=0, i_fifo.rptr_q=1, i_fifo.wptr_q=0
+              in: have_i=0, pop_i=0
+        cells:
+          data ← pair.sv:11 (register, assigned at sender.sv:11)
+          i_fifo.count_q ← fifo.sv:16 (register, assigned at fifo.sv:22)
+          i_fifo.i_chk.first_q ← fifo_chk.sv:19 (register, assigned at fifo_chk.sv:20)
+          i_fifo.rptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          i_fifo.wptr_q ← fifo.sv:15 (register, assigned at fifo.sv:22)
+          have_i ← pair.sv:5 (input)
+          pop_i ← pair.sv:6 (input)
+        slice:
+          [0] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [0] fifo.sv:30  count_q <= count_q + (AW+1)'(push_i) - (AW+1)'(pop_i);
+          [0] sender.sv:10  assign push_o = have_i && !full_i;
+          [1] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+        slice: widened — cell type(s) the evaluator does not know, their whole fan-in kept: $mem_v2
+  [cover] i_fifo.i_chk.fifo_chk_sva_9: HOLDS
+        label: c_full
+        source: fifo_chk.sv:38
+        formula: mu X. ((i_fifo.full_o) || <> X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 10; sender.sv:6-7, 10
+  [cover] i_fifo.i_chk.fifo_chk_sva_10: HOLDS
+        label: c_not_empty
+        source: fifo_chk.sv:39
+        formula: mu X. (((!(i_fifo.empty_o))) || <> X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 8, 10; sender.sv:6-7, 10
+  [cover] i_fifo.i_chk.fifo_chk_sva_11: HOLDS
+        label: c_pop_full
+        source: fifo_chk.sv:40
+        formula: mu X. (((i_fifo.full_o && pop_i)) || <> X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 10; sender.sv:6-7, 10
+  [cover] i_fifo.i_chk.fifo_chk_sva_12: HOLDS
+        label: c_pop
+        source: fifo_chk.sv:41
+        formula: mu X. ((((!(i_fifo.empty_o)) && pop_i)) || <> X)
+        involves: fifo.sv:6, 10, 16, 18, 22, 26, 30; fifo_chk.sv:6, 8, 10; pair.sv:4-6, 8, 10; sender.sv:6-7, 10
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 13 assertion(s): 9 definite (HOLDS), 4 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
+        Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=1
+  ℹ [free-start-values] 1 register(s) start at any value: the design does not initialise them and the reset pinned inactive (rst_ni=1) does not give them a value
+        Every value of these registers is a start state of the model: i_fifo.mem. A HOLDS is for every such value. A VIOLATED may start from one of them; the rows that can are listed in their own notes. To fix a register's start value, reset it in the RTL or give it a declaration initializer (`logic q = 1'b0;`).
+        · i_fifo.mem
+  ℹ [portfolio] portfolio-sequential: 13/13 properties decided
+        portfolio-sequential: 1 engine(s) ran (exact-symbolic); 13/13 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, decided-by:exact-symbolic=13
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_0` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_1` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_2` (safety, cone 6b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 6b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_3` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_4` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_5` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_6` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_7` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_8` (safety, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_9` (reachability, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_10` (reachability, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_11` (reachability, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_fifo.i_chk.fifo_chk_sva_12` (reachability, cone 5b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 5b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 13/13 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.
+  ⚠ scope [assumptions] assumptions: --assumes check
+        SVA `assume` statements: --assumes check.

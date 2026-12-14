@@ -2,7 +2,7 @@
 # The course image: mununu at one fixed version, plus the open-source SystemVerilog tools the
 # classes name (Yosys with the slang reader, Verilator, SymbiYosys, slang).
 #
-#   docker build -t mununu-fv-course:0.5.11 .
+#   docker build -t mununu-fv-course:0.5.12 .
 #
 # Every download is pinned by version and checked against its sha256 before it is unpacked, so
 # two builds of this file give the same tools. To move the course to another mununu version,
@@ -13,8 +13,8 @@
 FROM --platform=linux/amd64 debian:trixie-slim
 
 # mununu, from its public release. The archive carries the binary and the Z3 library beside it.
-ARG MUNUNU_VERSION=0.5.11
-ARG MUNUNU_SHA256=0be92b5f4c6edb649bf005c4cdf1cc963a69d6b786bd8762cd7dc2155effe858
+ARG MUNUNU_VERSION=0.5.12
+ARG MUNUNU_SHA256=76e5120edfc30fdd1ef0d7d57915c4356b4dd73e386f51282e80f07f968dad45
 # The tool suite: one release of YosysHQ's oss-cad-suite.
 ARG OSS_CAD_SUITE_TAG=2026-08-24
 ARG OSS_CAD_SUITE_DATE=20260824

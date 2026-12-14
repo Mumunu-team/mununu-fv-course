@@ -3,3 +3,5 @@ labs/*/out/
 labs/*/w64.json
 .DS_Store
 labs/*/*.btor2
+labs/*/reset/tog/
+labs/*/my_chk.sv

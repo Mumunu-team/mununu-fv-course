@@ -1,0 +1,22 @@
+# recorded file | expected exit code | tool | arguments      (read by ../../check.sh)
+draft.txt          | 2 | mununu | sv verify-auto fifo/fifo.sv --source fifo/fifo_chk_draft.sv --top fifo --quiet
+env.txt            | 2 | mununu | sv verify-auto fifo/fifo.sv --source solution/fifo_chk_env.sv --top fifo --quiet
+final.txt          | 0 | mununu | sv verify-auto fifo/fifo.sv --source solution/fifo_chk.sv --top fifo --quiet
+final_d64.txt      | 0 | mununu | sv verify-auto fifo/fifo.sv --source solution/fifo_chk.sv --top fifo --quiet --param DEPTH=64
+alone_check.txt    | 2 | mununu | sv verify-auto fifo/fifo.sv --source solution/fifo_chk.sv --top fifo --quiet --assumes check
+pair.txt           | 0 | mununu | sv verify-auto pair/pair.sv --source pair/sender.sv --source fifo/fifo.sv --source solution/fifo_chk.sv --top pair --quiet
+pair_check.txt     | 2 | mununu | sv verify-auto pair/pair.sv --source pair/sender.sv --source fifo/fifo.sv --source solution/fifo_chk.sv --top pair --quiet --assumes check
+gap.txt            | 0 | mununu | sv verify-auto fifo/fifo.sv --source env/fifo_chk_gap.sv --top fifo --quiet
+contra.txt         | 2 | mununu | sv verify-auto fifo/fifo.sv --source env/fifo_chk_contra.sv --top fifo --quiet
+contra_nocover.txt | 0 | mununu | sv verify-auto fifo/fifo.sv --source env/fifo_chk_contra_nocover.sv --top fifo --quiet
+pol.txt            | 2 | mununu | sv verify-auto fifo/fifo.sv --source reset/fifo_chk_pol.sv --top fifo --quiet
+pol_nocover.txt    | 2 | mununu | sv verify-auto fifo/fifo.sv --source reset/fifo_chk_pol_nocover.sv --top fifo --quiet
+rst1.txt           | 2 | mununu | sv verify-auto reset/fifo_rst1.sv --source solution/fifo_chk.sv --top fifo --quiet
+ptr.txt            | 2 | mununu | sv verify-auto reset/fifo_norst.sv --source reset/fifo_ptr_chk.sv --top fifo --quiet
+mem.txt            | 2 | mununu | sv verify-auto fifo/fifo.sv --source reset/fifo_mem_chk.sv --top fifo --quiet
+tog.txt            | 2 | mununu | sv verify-auto reset/tog.sv --source reset/tog_chk.sv --top tog --quiet
+tog_sby.txt        | 2 | sby    | -f reset/tog.sby
+unreset_fifo.txt   | 0 | yosys  | -q -s reset/unreset_fifo.ys
+unreset_norst.txt  | 0 | yosys  | -q -s reset/unreset_norst.ys
+unreset_tog.txt    | 0 | yosys  | -q -s reset/unreset_tog.ys
+lint_tog.txt       | 0 | mununu | sv lint reset/tog.sv --quiet

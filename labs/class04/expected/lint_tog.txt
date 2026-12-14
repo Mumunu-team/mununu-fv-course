@@ -1,0 +1,6 @@
+{
+  "file": "reset/tog.sv",
+  "findings": [],
+  "registers_flagged": 0,
+  "signals_flagged": 0
+}

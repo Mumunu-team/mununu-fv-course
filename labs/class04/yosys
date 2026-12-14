@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs Yosys from the course image on the files of this folder.
+#   ./yosys -q -s counter/lift_cnt.ys
+MUNUNU_BIN=yosys exec "$(dirname "$0")/mununu" "$@"

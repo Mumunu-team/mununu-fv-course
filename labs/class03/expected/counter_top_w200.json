@@ -33,7 +33,7 @@
       "unknown_cells": 0,
       "bottom_reason": {
         "kind": "budget-expired",
-        "detail": "a WALL-CLOCK budget expired — retrying with more time is the right response here (MUNUNU_PROPERTY_BUDGET_MS for the property as a whole, MUNUNU_RESCUE_SLICE_MS for the ⊥ re-plan's per-step slice). HOST-DEPENDENT: the same command on a quieter or faster machine may DECIDE this property, so treat a gate failure here as a configuration result, not a verdict about the design",
+        "detail": "a WALL-CLOCK budget expired — retrying with more time is the right response here (MUNUNU_PROPERTY_BUDGET_MS for the property as a whole, MUNUNU_RESCUE_SLICE_MS for the ⊥ re-plan's per-step slice, MUNUNU_VERIFY_BUDGET_MS for the whole run). HOST-DEPENDENT: the same command on a quieter or faster machine may DECIDE this property, so treat a gate failure here as a configuration result, not a verdict about the design",
         "determinism": "host-dependent"
       },
       "seeded_predicates": [],
@@ -42,20 +42,63 @@
         "refused": [
           {
             "member": "exact",
-            "reason": "exact: symbolic bit-blaster: design has 202 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`"
+            "reason": "exact: symbolic bit-blaster: design has 202 register+input bits (> 192) after cone-of-influence restriction — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or decide the property with another engine: the predicate-cube engine (`--engine explicit` on `sv verify-auto` and `sv mutate`; `--engine cube` on `btor2 verify`), or, for a safety property, the SAT members (BMC, k-induction, IC3) of the `btor2 verify` portfolio and of `sv verify-auto`'s re-plan, which run beside this one — there this is one member's abstention, not the row's verdict"
           },
           {
             "member": "pono",
             "reason": "adapter/pono: `pono` exited with status exit status: 255 and no verdict: unknown\nb0"
           }
+        ],
+        "abstained": [
+          {
+            "member": "sat-bmc",
+            "reason": "SAT BMC stopped; every depth below 255 refuted; stopped by the run budget before a verdict; this limit follows `MUNUNU_RESCUE_SLICE_MS`: raise it to give the search longer"
+          },
+          {
+            "member": "btormc",
+            "reason": "returned no verdict within its 59978 ms subprocess budget (a timeout, or the tool ended undecided)"
+          },
+          {
+            "member": "ric3",
+            "reason": "returned no verdict within its 59978 ms subprocess budget (a timeout, or the tool ended undecided)"
+          },
+          {
+            "member": "ric3-bmc",
+            "reason": "returned no verdict within its 59978 ms subprocess budget (a timeout, or the tool ended undecided)"
+          }
+        ],
+        "undecided": [
+          {
+            "member": "native",
+            "reason": "BMC found no counterexample through depth 40 and k-induction found no proof up to k = 40 (bound 40); it stopped at its depth bound with 3.6 s of the wall left"
+          },
+          {
+            "member": "interp",
+            "reason": "interpolation unavailable: cvc5 stopped at its 11995 ms query limit — a budget stop, not an interpolation gap; this limit follows `MUNUNU_RESCUE_SLICE_MS`: raise it to give the search longer"
+          }
         ]
       },
-      "wall_ms": 60093,
+      "wall_ms": 60194,
       "routing": {
         "class": "Safety",
         "cone_bits": 201,
         "cap": 192,
-        "predicted_engine": "reach-portfolio"
+        "diameter_log2": 200,
+        "predicted_engine": "reach-portfolio",
+        "shape": {
+          "arith_ops": 0,
+          "array_states": 0,
+          "inputs": 1,
+          "alternation": 1,
+          "constant": false,
+          "relational_atoms": 0
+        },
+        "estimate": {
+          "time_band": "seconds",
+          "memory_class": "small",
+          "confidence": "medium",
+          "basis": "over-cap one-step `bad`-reachability, decided by the reach portfolio (edn: 33 of 33 in seconds; differential corpus, all classes: 643 of 705 rows in seconds, the slowest 65 s)"
+        }
       }
     },
     {
@@ -93,6 +136,7 @@
       "portfolio": {
         "decided_by": [
           "native",
+          "sat-bmc",
           "btormc",
           "pono",
           "ric3"
@@ -100,16 +144,33 @@
         "refused": [
           {
             "member": "exact",
-            "reason": "exact: symbolic bit-blaster: design has 202 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`"
+            "reason": "exact: symbolic bit-blaster: design has 202 register+input bits (> 192) after cone-of-influence restriction — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or decide the property with another engine: the predicate-cube engine (`--engine explicit` on `sv verify-auto` and `sv mutate`; `--engine cube` on `btor2 verify`), or, for a safety property, the SAT members (BMC, k-induction, IC3) of the `btor2 verify` portfolio and of `sv verify-auto`'s re-plan, which run beside this one — there this is one member's abstention, not the row's verdict"
           }
-        ]
+        ],
+        "abstained": [],
+        "undecided": []
       },
-      "wall_ms": 336,
+      "wall_ms": 308,
       "routing": {
         "class": "Reachability",
         "cone_bits": 201,
         "cap": 192,
-        "predicted_engine": "reach-portfolio"
+        "diameter_log2": 200,
+        "predicted_engine": "reach-portfolio",
+        "shape": {
+          "arith_ops": 0,
+          "array_states": 0,
+          "inputs": 1,
+          "alternation": 1,
+          "constant": false,
+          "relational_atoms": 0
+        },
+        "estimate": {
+          "time_band": "seconds",
+          "memory_class": "small",
+          "confidence": "medium",
+          "basis": "over-cap one-step `bad`-reachability, decided by the reach portfolio (edn: 33 of 33 in seconds; differential corpus, all classes: 643 of 705 rows in seconds, the slowest 65 s)"
+        }
       }
     }
   ],
@@ -140,8 +201,8 @@
     {
       "kind": "parameter-override",
       "level": "scope-caveat",
-      "summary": "1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.",
-      "detail": "A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.",
+      "summary": "1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — every result here is for THESE parameter values.",
+      "detail": "A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design lifted here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.",
       "items": [
         "W=200"
       ]
@@ -198,7 +259,7 @@
     {
       "kind": "reachability-rescue",
       "level": "info",
-      "summary": "`i_chk.cnt_top_chk_sva_1`: the cube abstraction left ⊥; the reachability portfolio decided it HOLDS on the dual `AG !p` (engine(s): native, btormc, pono, ric3)",
+      "summary": "`i_chk.cnt_top_chk_sva_1`: the cube abstraction left ⊥; the reachability portfolio decided it HOLDS on the dual `AG !p` (engine(s): native, sat-bmc, btormc, pono, ric3)",
       "detail": "`EF p` holds iff some initial state reaches `p` under some input sequence — exactly the `bad := p` reachability the portfolio decides. A reachable `bad` is a concrete path to `p` (HOLDS); a proof that `bad` is unreachable is a proof that `p` is never reached from reset (VIOLATED, with the target atoms as the witness). Sound in both directions: every portfolio member is sound and a disagreement raises a contradiction alarm rather than a verdict.",
       "items": [],
       "property": "i_chk.cnt_top_chk_sva_1"
@@ -213,7 +274,7 @@
     {
       "kind": "plan-cost",
       "level": "info",
-      "summary": "`i_chk.cnt_top_chk_sva_0` (Safety, cone 201b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
+      "summary": "`i_chk.cnt_top_chk_sva_0` (safety, cone 201b > 192b cap, 200-bit in-cone counter) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
       "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
       "items": [],
       "property": "i_chk.cnt_top_chk_sva_0"
@@ -221,7 +282,7 @@
     {
       "kind": "plan-cost",
       "level": "info",
-      "summary": "`i_chk.cnt_top_chk_sva_1` (Reachability, cone 201b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
+      "summary": "`i_chk.cnt_top_chk_sva_1` (reachability, cone 201b > 192b cap, 200-bit in-cone counter) → predicted `reach-portfolio`: safety/reachability, cone 201b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
       "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
       "items": [],
       "property": "i_chk.cnt_top_chk_sva_1"
@@ -236,11 +297,17 @@
       ]
     }
   ],
-  "build": "7a3b6edcb447f198c7b669383a911daada767eba",
+  "build": "e057ca67e30e13cf73b4247bf5ac5268f92fdc90",
   "build_clean": true,
   "licence": {
     "state": "evaluation",
     "tier": "evaluation",
-    "expires": "2027-01-02"
+    "expires": "2027-01-12"
+  },
+  "timing": {
+    "run_ms": 60710,
+    "lift_ms": 179,
+    "properties_ms": 60502,
+    "unattributed_ms": 29
   }
 }

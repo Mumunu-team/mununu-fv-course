@@ -67,4 +67,4 @@ See [SETUP.md](../../SETUP.md) for the tools. All commands are run from this fol
 
 If your table differs, suspect your property first and compare with `solution/reg_slice_chk_solution.sv`. The outputs of the solution checker on the three designs are in `expected/`.
 
-The outputs in `expected/` were produced with mununu 0.5.11.
+The outputs in `expected/` were produced with mununu 0.5.12.

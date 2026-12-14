@@ -52,11 +52,26 @@
       "detail": null,
       "decided_by": "exact-symbolic",
       "seeded_predicates": [],
+      "wall_ms": 13,
       "routing": {
         "class": "Safety",
         "cone_bits": 3,
         "cap": 40,
-        "predicted_engine": "exact-symbolic"
+        "predicted_engine": "exact-symbolic",
+        "shape": {
+          "arith_ops": 0,
+          "array_states": 0,
+          "inputs": 2,
+          "alternation": 1,
+          "constant": false,
+          "relational_atoms": 0
+        },
+        "estimate": {
+          "time_band": "seconds",
+          "memory_class": "medium",
+          "confidence": "medium",
+          "basis": "in-cap exact, no in-cone counter (bit-cap probes fsm-pair, relational, raster, i2c, aes: 2 s or less)"
+        }
       }
     },
     {
@@ -127,12 +142,26 @@
       "detail": null,
       "decided_by": "explicit",
       "seeded_predicates": [],
-      "wall_ms": 467,
+      "wall_ms": 151,
       "routing": {
         "class": "Safety",
         "cone_bits": 195,
         "cap": 192,
-        "predicted_engine": "reach-portfolio"
+        "predicted_engine": "reach-portfolio",
+        "shape": {
+          "arith_ops": 0,
+          "array_states": 0,
+          "inputs": 3,
+          "alternation": 1,
+          "constant": false,
+          "relational_atoms": 1
+        },
+        "estimate": {
+          "time_band": "minutes",
+          "memory_class": "medium",
+          "confidence": "medium",
+          "basis": "over-cap register-versus-register atom (`a == b`, a stability check against `__past`): the predicate cube cannot seed it, so the exact skip-rescue pass runs too (edn: 16 of 16 in minutes, 13-20 s)"
+        }
       }
     },
     {
@@ -187,11 +216,26 @@
       "detail": null,
       "decided_by": "exact-symbolic",
       "seeded_predicates": [],
+      "wall_ms": 13,
       "routing": {
         "class": "Reachability",
         "cone_bits": 3,
         "cap": 40,
-        "predicted_engine": "exact-symbolic"
+        "predicted_engine": "exact-symbolic",
+        "shape": {
+          "arith_ops": 0,
+          "array_states": 0,
+          "inputs": 2,
+          "alternation": 1,
+          "constant": false,
+          "relational_atoms": 0
+        },
+        "estimate": {
+          "time_band": "seconds",
+          "memory_class": "medium",
+          "confidence": "medium",
+          "basis": "in-cap exact, no in-cone counter (bit-cap probes fsm-pair, relational, raster, i2c, aes: 2 s or less)"
+        }
       }
     },
     {
@@ -246,11 +290,26 @@
       "detail": null,
       "decided_by": "exact-symbolic",
       "seeded_predicates": [],
+      "wall_ms": 13,
       "routing": {
         "class": "Reachability",
         "cone_bits": 3,
         "cap": 40,
-        "predicted_engine": "exact-symbolic"
+        "predicted_engine": "exact-symbolic",
+        "shape": {
+          "arith_ops": 0,
+          "array_states": 0,
+          "inputs": 2,
+          "alternation": 1,
+          "constant": false,
+          "relational_atoms": 0
+        },
+        "estimate": {
+          "time_band": "seconds",
+          "memory_class": "medium",
+          "confidence": "medium",
+          "basis": "in-cap exact, no in-cone counter (bit-cap probes fsm-pair, relational, raster, i2c, aes: 2 s or less)"
+        }
       }
     }
   ],
@@ -281,8 +340,8 @@
     {
       "kind": "parameter-override",
       "level": "scope-caveat",
-      "summary": "1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.",
-      "detail": "A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.",
+      "summary": "1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — every result here is for THESE parameter values.",
+      "detail": "A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design lifted here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.",
       "items": [
         "W=64"
       ]
@@ -334,7 +393,7 @@
     {
       "kind": "plan-cost",
       "level": "info",
-      "summary": "`i_chk.reg_slice_chk_sva_0` (Safety, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
+      "summary": "`i_chk.reg_slice_chk_sva_0` (safety, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
       "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
       "items": [],
       "property": "i_chk.reg_slice_chk_sva_0"
@@ -342,7 +401,7 @@
     {
       "kind": "plan-cost",
       "level": "info",
-      "summary": "`i_chk.reg_slice_chk_sva_1` (Safety, cone 195b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 195b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
+      "summary": "`i_chk.reg_slice_chk_sva_1` (safety, cone 195b > 192b cap) → predicted `reach-portfolio`: safety/reachability, cone 195b > 192b cap → exact over-cap; the reachability portfolio (native BMC / IC3 members) decides wide `bad`-reachability",
       "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `reach-portfolio`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
       "items": [],
       "property": "i_chk.reg_slice_chk_sva_1"
@@ -350,7 +409,7 @@
     {
       "kind": "plan-cost",
       "level": "info",
-      "summary": "`i_chk.reg_slice_chk_sva_2` (Reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
+      "summary": "`i_chk.reg_slice_chk_sva_2` (reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
       "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
       "items": [],
       "property": "i_chk.reg_slice_chk_sva_2"
@@ -358,7 +417,7 @@
     {
       "kind": "plan-cost",
       "level": "info",
-      "summary": "`i_chk.reg_slice_chk_sva_3` (Reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
+      "summary": "`i_chk.reg_slice_chk_sva_3` (reachability, cone 3b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 3b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict",
       "detail": "The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.",
       "items": [],
       "property": "i_chk.reg_slice_chk_sva_3"
@@ -381,11 +440,17 @@
       ]
     }
   ],
-  "build": "7a3b6edcb447f198c7b669383a911daada767eba",
+  "build": "e057ca67e30e13cf73b4247bf5ac5268f92fdc90",
   "build_clean": true,
   "licence": {
     "state": "evaluation",
     "tier": "evaluation",
-    "expires": "2027-01-02"
+    "expires": "2027-01-12"
+  },
+  "timing": {
+    "run_ms": 356,
+    "lift_ms": 160,
+    "properties_ms": 190,
+    "unattributed_ms": 6
   }
 }

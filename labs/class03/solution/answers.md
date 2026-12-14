@@ -15,7 +15,7 @@
 | 20 | VIOLATED | none printed | 2 |
 | 200 | UNKNOWN | — | 0 |
 
-- **W=20:** in the notes, `[witness-unavailable]`, which names the property and says "no counterexample path shipped" and "A VIOLATED without a path is still a VIOLATED". Its "within 60 cycles" is the depth of the tool's last search for a path; the shortest path here is 2^19 = 524,288 cycles.
+- **W=20:** in the notes, `[witness-unavailable]`, which names the property and says "no counterexample path shipped" and "A VIOLATED without a path is still a VIOLATED". It lists each search for a path and where it stopped; the shortest path here is 2^19 = 524,288 cycles.
 - **W=200:** the reason line under the row, `bottom-reason [budget-expired] determinism=host-dependent`, suggests more time and warns that another machine may decide it. The scope note `[skip-over-cap-reason]` says the exact engine did not run because the property needs 201 register and input bits, more than its 192-bit cap, and suggests reducing the registers, for example by counter abstraction. More time does not help here: the top bit is set only after 2^199 enabled cycles.
 - **One sentence:** the truth did not change (the property is false at every width); what the tool could decide and show did.
 
@@ -29,7 +29,7 @@
 
 A sentence for this result:
 
-> `a_never_top` is violated on `cnt` at W=20 (exact engine, mununu 0.5.11, no trace printed: the shortest is 524,288 cycles). On a copy that resets to 524,285 the tool gives a 4-step trace, replayed in Verilator. That the original reaches 524,285 follows from `a_step` and `a_hold`, proven on the original, its reset to zero, and an induction done by hand.
+> `a_never_top` is violated on `cnt` at W=20 (exact engine, mununu 0.5.12, no trace printed: the shortest is 524,288 cycles). On a copy that resets to 524,285 the tool gives a 4-step trace, replayed in Verilator. That the original reaches 524,285 follows from `a_step` and `a_hold`, proven on the original, its reset to zero, and an induction done by hand.
 
 ### W=200, one engine at a time
 
@@ -46,7 +46,7 @@ A sentence for this result:
 
 A sentence for W=200:
 
-> `a_never_top` on `cnt` at W=200 is not decided by mununu 0.5.11 with its default run (unknown, budget), with the exact engine alone (skipped, 201 bits over a 192-bit cap), or with a bounded search of 20 steps (unknown). `a_step` and `a_hold` hold at W=200; by hand, from them and the reset to zero, the top bit is set after 2^199 enabled cycles. On a copy that resets three steps before, lifted by hand with Yosys through a wrapper, mununu's bounded search reports violated at depth 5.
+> `a_never_top` on `cnt` at W=200 is not decided by mununu 0.5.12 with its default run (unknown, budget), with the exact engine alone (skipped, 201 bits over a 192-bit cap), or with a bounded search of 20 steps (unknown). `a_step` and `a_hold` hold at W=200; by hand, from them and the reset to zero, the top bit is set after 2^199 enabled cycles. On a copy that resets three steps before, lifted by hand with Yosys through a wrapper, mununu's bounded search reports violated at depth 5.
 
 ## C
 
@@ -56,18 +56,18 @@ A sentence for W=200:
 
 **Sentence 1 overclaims.** `a_never_200` was proven at W=7 only. At W=8 it is violated. Rewritten:
 
-> `a_never_200` holds on `cnt` at W=7, reset held inactive after reset, no assumptions; cover `c_counts` reached; decided by the exact engine, mununu 0.5.11. At W=8 the same property is violated.
+> `a_never_200` holds on `cnt` at W=7, reset held inactive after reset, no assumptions; cover `c_counts` reached; decided by the exact engine, mununu 0.5.12. At W=8 the same property is violated.
 
 **Sentence 2 is fine.** It names the property, the verdict, the design and parameter value, the model limits, the trace and its replay, the engine and the tool version.
 
 **Sentence 3 overclaims.** The run was unknown; "found no failure" reads as a pass, and exit code 0 does not mean one. Rewritten:
 
-> `a_never_top` on `cnt` at W=200 is unknown: the exact engine did not run (201 bits, over its 192-bit cap) and the other engines ran out of their time budget after about a minute on a laptop; mununu 0.5.11. By arithmetic the property is false (the top bit is set after 2^199 enabled cycles); at W=8 the tool shows the violation with a 128-step trace.
+> `a_never_top` on `cnt` at W=200 is unknown: the exact engine did not run (201 bits, over its 192-bit cap) and the other engines ran out of their time budget after about a minute on a laptop; mununu 0.5.12. By arithmetic the property is false (the top bit is set after 2^199 enabled cycles); at W=8 the tool shows the violation with a 128-step trace.
 
 **Model sentences of your own:**
 
-- Holds: "`a_valid_held` holds on `reg_slice` (fixed) at W=8, reset held inactive after reset, no assumptions; covers reached: 2 of 2; decided by the exact engine, mununu 0.5.11."
-- Violated: "`a_never_top` is violated on `cnt` at W=8, reset held inactive after reset, no assumptions; a 128-step trace from reset, not replayed in simulation; decided by the exact engine, mununu 0.5.11."
+- Holds: "`a_valid_held` holds on `reg_slice` (fixed) at W=8, reset held inactive after reset, no assumptions; covers reached: 2 of 2; decided by the exact engine, mununu 0.5.12."
+- Violated: "`a_never_top` is violated on `cnt` at W=8, reset held inactive after reset, no assumptions; a 128-step trace from reset, not replayed in simulation; decided by the exact engine, mununu 0.5.12."
 - Unknown: as the rewritten sentence 3.
 
 A sentence is complete when a colleague could rerun the result from it.

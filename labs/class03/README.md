@@ -54,7 +54,7 @@ The property is `a_never_top`, "the top bit is never set". It is false at every 
 2. W=20. **Read the recorded output** `expected/counter_top_w20.txt`. Its exit code was 2.
 3. W=200. **Read the recorded output** `expected/counter_top_w200.txt`. Its exit code was 0.
 
-Running W=20 and W=200 yourself is optional: replace `W=8` in the command. Each took about a minute to a minute and a half on the laptop where the course was written. The W=200 result depends on the machine: yours may decide it. If it does, that is not an error; say so in your sentence in part D.
+Running W=20 and W=200 yourself is optional: replace `W=8` in the command. Each took about a minute on the laptop where the course was written. The W=200 result depends on the machine: yours may decide it. If it does, that is not an error; say so in your sentence in part D.
 
 For each width record the verdict, the length of the trace and the exit code. Then answer:
 
@@ -64,7 +64,7 @@ For each width record the verdict, the length of the trace and the exit code. Th
 
 ### A trace you can replay
 
-At W=20 the shortest counterexample is 2^19 = 524,288 cycles long, so there is no short trace of `cnt.sv` to print. (The "60" in the note is how far the tool's last search for a path went, not a fact about the design.)
+At W=20 the shortest counterexample is 2^19 = 524,288 cycles long, so there is no short trace of `cnt.sv` to print. (The note lists each search for a path and where it stopped; that is about the searches, not about the design.)
 
 4. Run the second design, which starts three steps before the target, and replay its trace in the simulator:
    ```sh
@@ -88,7 +88,7 @@ Then answer:
 
 The step lemmas hold at W=200 too, so the argument by hand stands at that width. What the tools say there is the next part.
 
-The values W=20 and GAP=3 are the defaults written in `cnt_start.sv`. Leave them there: in mununu 0.5.11 the replay did not build when they were given with `--param` instead.
+The values W=20 and GAP=3 are the defaults written in `cnt_start.sv`. Leave them there: in mununu 0.5.12 the replay did not build when they were given with `--param` instead.
 
 ### W=200, one engine at a time
 
@@ -119,15 +119,13 @@ Steps 7 and 8 are **optional**. They use two prepared scripts and a prepared wra
 
 The depth 5 of step 8 is one reset cycle followed by the four states of the short trace (three enabled steps).
 
-**Do not use `mununu sv verify-bad` in 0.5.11.** It looks like the one-command form of steps 7 and 8, but in this version it answers `holds` when it found no assertion to check, including on a false one. This is known to the tool's maintainers and was fixed after 0.5.11.
-
 Then answer:
 
 - Steps 6, 7 and the recorded default run (`expected/counter_top_w200.txt`) all fail to decide `a_never_top` on the original counter. Give the reason of each in three words or fewer. What would you try next in each case?
 - Step 7 says `unknown` after looking at 20 steps. Would `--bmc-k 1000` change the answer? What bound would?
 - Step 8 says `violated`. Of which design? What do you need, besides step 8, to say that the original counter fails at W=200?
 
-On the same second design at W=200, the default command (`sv verify-auto counter/cnt_start.sv --source counter/cnt_start_chk.sv --top cnt --quiet --param W=200`) stayed unknown after about a minute in mununu 0.5.11. A bounded search on a hand-made model found the failure; the default run did not. That is a gap in this version of the tool, reported to its maintainers, and a workaround, not a method to rely on.
+On the same second design at W=200, the default command (`sv verify-auto counter/cnt_start.sv --source counter/cnt_start_chk.sv --top cnt --quiet --param W=200`) also reports VIOLATED, with a four-step trace, in about a second. Compare it with step 8: two models and two methods, and the same answer.
 
 ## C. Who decided (5 minutes)
 
@@ -155,4 +153,4 @@ Which engine decided `a_data_stable`? Which decided the other three? Now run the
     --source slice/skipped/reg_slice_chk.sv --top reg_slice --quiet; echo $?     # 0
 ```
 
-The recorded outputs in `expected/` were produced on 4 December 2026 with mununu 0.5.11. `./check.sh` at the top of the repository reruns the runs of this lab except the default runs of `a_never_top` on `cnt.sv` at W=20 and W=200, which are slow and, for W=200, depend on the machine.
+The recorded outputs in `expected/` were produced on 14 December 2026 with mununu 0.5.12. `./check.sh` at the top of the repository reruns the runs of this lab except the default runs of `a_never_top` on `cnt.sv` at W=20 and W=200, which are slow and, for W=200, depend on the machine.

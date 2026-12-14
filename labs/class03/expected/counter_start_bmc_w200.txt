@@ -1,7 +1,8 @@
 {
   "bmc_depth": 5,
+  "bmc_stopped": null,
   "contradiction": false,
-  "engines": "bmc-only(k=20)",
+  "engines": "bmc-only(k=20, native-bmc)",
   "fault": null,
   "file": "cnt_start_w200.btor2",
   "outcome": "violated",

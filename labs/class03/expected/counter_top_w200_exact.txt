@@ -1,12 +1,12 @@
 verify-auto: 2 properties verified, 0 unsupported assertion(s)
   model: 1 state register(s)
   reset-gated (pinned inactive): rst_ni=1
-  [assert] i_chk.cnt_top_chk_sva_0: skipped — exact symbolic MC: symbolic bit-blaster: design has 201 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`
+  [assert] i_chk.cnt_top_chk_sva_0: skipped — exact symbolic MC: symbolic bit-blaster: design has 201 register+input bits (> 192) after cone-of-influence restriction — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or decide the property with another engine: the predicate-cube engine (`--engine explicit` on `sv verify-auto` and `sv mutate`; `--engine cube` on `btor2 verify`), or, for a safety property, the SAT members (BMC, k-induction, IC3) of the `btor2 verify` portfolio and of `sv verify-auto`'s re-plan, which run beside this one — there this is one member's abstention, not the row's verdict
         label: a_never_top
         source: cnt_top_chk.sv:2
         formula: nu X. (((!(q_o__bits199_199))) && [] X)
         involves: cnt.sv:1-4
-  [cover] i_chk.cnt_top_chk_sva_1: skipped — exact symbolic MC: symbolic bit-blaster: design has 201 register+input bits (> 192) after cone-of-influence restriction (R-F5.6) — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or use `--engine explicit`
+  [cover] i_chk.cnt_top_chk_sva_1: skipped — exact symbolic MC: symbolic bit-blaster: design has 201 register+input bits (> 192) after cone-of-influence restriction — abstained on the BIT CAP; the property's cone is too wide to bit-blast; raise MUNUNU_BDD_MAX_BITS, or decide the property with another engine: the predicate-cube engine (`--engine explicit` on `sv verify-auto` and `sv mutate`; `--engine cube` on `btor2 verify`), or, for a safety property, the SAT members (BMC, k-induction, IC3) of the `btor2 verify` portfolio and of `sv verify-auto`'s re-plan, which run beside this one — there this is one member's abstention, not the row's verdict
         label: c_counts
         source: cnt_top_chk.sv:3
         formula: mu X. (((q_o == 3)) || <> X)
@@ -15,8 +15,8 @@ verify-auto: 2 properties verified, 0 unsupported assertion(s)
 Notes (decisions that shaped these verdicts):
   ℹ [coverage-summary] 2 assertion(s): 0 definite (HOLDS), 0 violated, 0 unknown (⊥), 2 skipped; 0 untranslatable
         A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
-  ⚠ scope [parameter-override] 1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — verdicts hold for THESE parameter values.
-        A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design verified here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.
+  ⚠ scope [parameter-override] 1 module parameter(s) overridden before the lift (yosys chparam / slang -G) — every result here is for THESE parameter values.
+        A module parameter was set before elaboration (e.g. to shrink a timing interval so its counters fit the exact engine), so the design lifted here is the one sized by these parameters. A different parameter value would size a different design; re-run to cover other values.
         · W=200
   ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
         Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).

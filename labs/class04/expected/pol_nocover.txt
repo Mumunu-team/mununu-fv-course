@@ -1,0 +1,92 @@
+verify-auto: 7 properties verified, 0 unsupported assertion(s)
+  model: 6 state register(s)
+  reset-gated (pinned inactive): rst_ni=0
+  [assert] i_chk.fifo_chk_sva_2: HOLDS
+        label: a_reset_empty
+        source: fifo_chk_pol_nocover.sv:22
+        formula: (nu X. ((((!(mununu_assume_ok)) || ((!(i_chk.first_q)) || (empty_o && (!(full_o))))) && [] X)))
+        involves: fifo.sv:5-6, 8, 10-11, 16, 18-19, 22, 26, 30; fifo_chk_pol_nocover.sv:19-21
+  [assert] i_chk.fifo_chk_sva_3: HOLDS
+        label: a_not_both
+        source: fifo_chk_pol_nocover.sv:25
+        formula: (nu X. (((!((mununu_assume_ok && (full_o && empty_o)))) && [] X)))
+        involves: fifo.sv:5-6, 8, 10-11, 16, 18-19, 22, 26, 30
+  [assert] i_chk.fifo_chk_sva_4: HOLDS
+        label: a_full_stays
+        source: fifo_chk_pol_nocover.sv:27
+        formula: (nu X. ((((!((mununu_assume_ok && (full_o && (!(pop_i)))))) || [] ((!(mununu_assume_ok)) || full_o)) && [] X)))
+        involves: fifo.sv:5-6, 8, 10-11, 16, 18-19, 22, 26, 30
+  [assert] i_chk.fifo_chk_sva_5: HOLDS
+        label: a_empty_stays
+        source: fifo_chk_pol_nocover.sv:29
+        formula: (nu X. ((((!((mununu_assume_ok && (empty_o && (!(push_i)))))) || [] ((!(mununu_assume_ok)) || empty_o)) && [] X)))
+        involves: fifo.sv:5-6, 8, 10-11, 16, 18-19, 22, 26, 30
+  [assert] i_chk.fifo_chk_sva_6: VIOLATED (1 cell(s))
+        label: a_push_fills
+        source: fifo_chk_pol_nocover.sv:31
+        formula: (nu X. ((((!((mununu_assume_ok && (empty_o && push_i)))) || [] (!((mununu_assume_ok && empty_o)))) && [] X)))
+        involves: fifo.sv:5-6, 8, 10-11, 16, 18-19, 22, 26, 30
+        counterexample (reset -> violation):
+          [0] 
+              in: data_i=0, pop_i=0, push_i=1
+          [1] 
+              in: data_i=0, pop_i=0, push_i=0
+          (3 monitor cell(s) per step not shown: the property monitor's latches and $past shadows; --json lists them under steps[].monitor)
+        cells:
+          data_i ← fifo.sv:7 (input)
+          pop_i ← fifo.sv:8 (input)
+          push_i ← fifo.sv:6 (input)
+        slice:
+          [0] fifo.sv:19  assign empty_o = (count_q == '0);
+          [0] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+          [0] fifo.sv:30  count_q <= count_q + (AW+1)'(push_i) - (AW+1)'(pop_i);
+          [1] fifo.sv:19  assign empty_o = (count_q == '0);
+          [1] fifo.sv:22  always_ff @(posedge clk_i or negedge rst_ni) begin
+        slice: widened — cell type(s) the evaluator does not know, their whole fan-in kept: $mem_v2; register(s) or input(s) with no value in the trace, left unknown and every arm they fed kept: i_chk.count_q
+  [assert] i_chk.fifo_chk_sva_7: HOLDS
+        label: a_pop_frees
+        source: fifo_chk_pol_nocover.sv:33
+        formula: (nu X. ((((!((mununu_assume_ok && (full_o && pop_i)))) || [] (!((mununu_assume_ok && full_o)))) && [] X)))
+        involves: fifo.sv:5-6, 8, 10-11, 16, 18-19, 22, 26, 30
+  [assert] i_chk.fifo_chk_sva_8: HOLDS
+        label: a_count_max
+        source: fifo_chk_pol_nocover.sv:35
+        formula: (nu X. ((((!(mununu_assume_ok)) || (count_q <= 4)) && [] X)))
+        involves: fifo.sv:5-6, 8, 10-11, 16, 18-19, 22, 26, 30
+
+Notes (decisions that shaped these verdicts):
+  ℹ [coverage-summary] 7 assertion(s): 6 definite (HOLDS), 1 violated, 0 unknown (⊥), 0 skipped; 0 untranslatable
+        A definite verdict transfers to the RTL (see abstraction-posture); ⊥ means the abstraction is too coarse to decide — an honest 'don't know', not a violation.
+  ℹ [abstraction-posture] Exact-symbolic model checking — no abstraction, so a definite verdict is sound and there is no ⊥.
+        Each property is decided over the full bit-blasted state space by ROBDD fixpoint; a definite HOLDS or VIOLATED transfers to the concrete RTL, and no property is left ⊥ (the predicate abstraction that would produce ⊥ is not used).
+  ℹ [reset-gating] 1 reset(s) pinned inactive.
+        The `disable iff (!rst)` guards were dropped and the reset input pinned to its inactive value, so the body is verified only while out of reset (the standard formal reset discipline).
+        · rst_ni=0
+  ℹ [free-start-values] 4 register(s) start at any value: the design does not initialise them and the reset pinned inactive (rst_ni=0) does not give them a value
+        Every value of these registers is a start state of the model: mem, n12, n18, n39. A HOLDS is for every such value. A VIOLATED may start from one of them; the rows that can are listed in their own notes. To fix a register's start value, reset it in the RTL or give it a declaration initializer (`logic q = 1'b0;`).
+        · mem, n12, n18, n39
+  ⚠ scope [violated-from-free-start] i_chk.fifo_chk_sva_6: VIOLATED, and 1 register(s) it reads start at any value
+        The counterexample may start from a value of n18 that the design never establishes. It is a run of the design as written: nothing resets or initialises those registers. If the hardware cannot start there, reset the register in the RTL or give it a declaration initializer, and run again.
+        · n18
+  ℹ [portfolio] portfolio-sequential: 8/8 properties decided
+        portfolio-sequential: 1 engine(s) ran (exact-symbolic); 8/8 properties decided. Each property took the definite verdict from the first engine IN THE ORDER SHOWN ABOVE to decide it; a ⊥ means no engine decided it (since mununu#733 a later sequential member does not re-run a row an earlier one decided). Since mununu#543 (W1) that order is the planner's own per-property prediction, most-predicted-decider first, with the precision ladder (exact → symbolic → explicit) as the tiebreak — so it is no longer fixed, and `ran:` lists what actually ran.
+        · ran:exact-symbolic, decided-by:exact-symbolic=8
+  ℹ [plan-cost] `i_chk.fifo_chk_sva_2` (safety, cone 7b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 7b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.fifo_chk_sva_3` (safety, cone 6b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 6b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.fifo_chk_sva_4` (safety, cone 6b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 6b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.fifo_chk_sva_5` (safety, cone 6b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 6b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.fifo_chk_sva_6` (safety, cone 6b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 6b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.fifo_chk_sva_7` (safety, cone 6b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 6b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-cost] `i_chk.fifo_chk_sva_8` (safety, cone 6b ≤ 40b cap) → predicted `exact-symbolic`: safety/reachability, cone 6b ≤ 40b cap → exact is ADMISSIBLE for `bad`-reachability; convergence is set by the iteration / node budgets, which the width does not predict
+        The planner's per-property cost prediction (telemetry, NOT a verdict): from the measured facts — property class, cone-of-influence bits vs the exact engine's bit cap, and the in-cone diameter proxy — the operator most likely to decide this property is `exact-symbolic`. The precision ladder + reactive rescue still run unchanged; this only explains the expected routing.
+  ℹ [plan-accuracy] planner routing vs outcome: 8/8 properties were decided by a routed engine (routing is ADMISSIBILITY, not a decidability forecast)
+        Every property routed to an engine was decided by one. Note this is a routing-vs-outcome tally, NOT a scored prediction: a cone within the bit cap means the exact engine may be ADMITTED, never that it converges — convergence is bounded by MUNUNU_BDD_ITER_BUDGET and MUNUNU_BDD_FIXPOINT_NODES, and deciders and non-deciders overlap 6.2x in node count.
+  ⚠ scope [assumptions] 2 assumption(s) applied as preconditions (consistency: consistent)
+        SVA `assume` statements: --assumes precondition. Every verdict is SCOPED to the traces on which the applied assumptions hold: m_no_push_full, m_no_pop_empty.
+        · m_no_push_full, m_no_pop_empty

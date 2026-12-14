@@ -1,0 +1,33 @@
+SBY  8:20:04 [reset/tog] Removing directory '/work/reset/tog'.
+SBY  8:20:04 [reset/tog] Copy '/work/reset/tog.sv' to '/work/reset/tog/src/tog.sv'.
+SBY  8:20:04 [reset/tog] Copy '/work/reset/tog_wrap.sv' to '/work/reset/tog/src/tog_wrap.sv'.
+SBY  8:20:04 [reset/tog] engine_0: smtbmc yices
+SBY  8:20:04 [reset/tog] base: starting process "cd reset/tog/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  8:20:04 [reset/tog] base: finished (returncode=0)
+SBY  8:20:04 [reset/tog] prep: starting process "cd reset/tog/model; yosys -ql design_prep.log design_prep.ys"
+SBY  8:20:04 [reset/tog] prep: finished (returncode=0)
+SBY  8:20:04 [reset/tog] smt2: starting process "cd reset/tog/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  8:20:04 [reset/tog] smt2: finished (returncode=0)
+SBY  8:20:04 [reset/tog] engine_0: starting process "cd reset/tog; yosys-smtbmc -s yices --presat --unroll --noprogress -t 10  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Solver: yices
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  BMC failed!
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Assert failed in tog_f: a_same
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  8:20:04 [reset/tog] engine_0: ##   0:00:00  Status: failed
+SBY  8:20:04 [reset/tog] engine_0: finished (returncode=1)
+SBY  8:20:04 [reset/tog] engine_0: Status returned by engine: FAIL
+SBY  8:20:04 [reset/tog] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  8:20:04 [reset/tog] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  8:20:04 [reset/tog] summary: engine_0 (smtbmc yices) returned FAIL
+SBY  8:20:04 [reset/tog] summary: counterexample trace: reset/tog/engine_0/trace.vcd
+SBY  8:20:04 [reset/tog] summary:   failed assertion tog_f.a_same at tog_wrap.sv:5.42-5.69 step 2
+SBY  8:20:04 [reset/tog] DONE (FAIL, rc=2)

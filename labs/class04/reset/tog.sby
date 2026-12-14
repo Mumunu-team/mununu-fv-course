@@ -1,0 +1,11 @@
+[options]
+mode bmc
+depth 10
+[engines]
+smtbmc yices
+[script]
+read_verilog -formal -sv tog.sv tog_wrap.sv
+prep -top tog_f
+[files]
+reset/tog.sv
+reset/tog_wrap.sv
